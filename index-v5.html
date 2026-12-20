@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>축제 인생 4컷 포토부스 ✨ (Canon SELPHY CP1300)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR for playful festival vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Jua', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #fff5f8 0%, #f3f0ff 48%, #eef9ff 100%);
+      min-height: 100vh;
+      color: #1e1b4b;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 9s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 280px; height: 280px; background: #ff9ecd; top: -60px; left: -60px; }
+    .blob-2 { width: 320px; height: 320px; background: #a5b4fc; bottom: -80px; right: -60px; animation-delay: -3s; }
+    .blob-3 { width: 220px; height: 220px; background: #7dd3fc; top: 40%; right: 15%; animation-delay: -6s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, -18px) scale(1.08); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes flashAnim {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    .camera-flash {
+      animation: flashAnim 0.35s ease-out forwards;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 9999px;
+    }
+
+    input[type="range"].festival-slider {
+      accent-color: #ec4899;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       PRINT STYLES FOR CANON SELPHY CP1300 (4x6" / 100x148mm Postcard)
+       ========================================================================= */
+    #print-only-container {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 0;
+        size: 4in 6in portrait;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      .blob, #app-shell, #toast-container, #modal-backdrop {
+        display: none !important;
+      }
+
+      #print-only-container {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      #print-only-container img {
+        width: 100%;
+        height: 100%;
+        max-width: 4in;
+        max-height: 6in;
+        object-fit: contain;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-pink-200 selection:text-pink-900">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Confirm / Info Modal Container -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div id="modal-card" class="bg-white rounded-3xl shadow-2xl border-2 border-pink-100 max-w-sm w-full p-6 text-center animate-pop-in">
+      <div id="modal-icon" class="text-4xl mb-2">🎉</div>
+      <h3 id="modal-title" class="font-display text-xl text-slate-900 mb-2">확인</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div class="flex gap-3 justify-center">
+        <button id="modal-cancel-btn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition active:scale-95">취소</button>
+        <button id="modal-confirm-btn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-bold text-sm shadow-md transition active:scale-95">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Container -->
+  <div id="print-only-container">
+    <img id="print-target-img" alt="캐논 CP1300 인쇄용 인생 4컷" />
+  </div>
+
+  <!-- =======================================================================
+       MAIN APPLICATION SHELL
+       ======================================================================= -->
+  <div id="app-shell" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col">
+
+    <!-- Top Header & Stepper -->
+    <header class="bg-white/85 backdrop-blur-md rounded-3xl shadow-lg shadow-purple-900/5 border border-white p-4 sm:p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center text-white text-2xl shadow-md">
+            📸
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-display text-2xl sm:text-3xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                축제 인생 4컷 부스
+              </h1>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">
+                CANON SELPHY CP1300
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+              프레임 고르고 → 8컷 찍고(10초 간격) → 4컷 골라서 꾸민 뒤 바로 출력해요!
+            </p>
+          </div>
+        </div>
+
+        <button id="reset-all-btn" type="button"
+          class="px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs sm:text-sm transition active:scale-95 flex items-center gap-1.5">
+          <span>🔄</span>
+          <span>처음부터 다시</span>
+        </button>
+      </div>
+
+      <!-- 4-Step Progress Bar -->
+      <nav aria-label="진행 단계" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button data-step-nav="1" type="button" class="step-pill flex items-center gap-2 p-2.5 sm:p-3 rounded-2xl text-left transition border">
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0">1</span>
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm truncate">프레임 선택</div>
+            <div class="text-[11px] opacity-75 truncate hidden sm:block">2×2 또는 쌍둥이 4×1</div>
+          </div>
+        </button>
+
+        <button data-step-nav="2" type="button" class="step-pill flex items-center gap-2 p-2.5 sm:p-3 rounded-2xl text-left transition border">
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0">2</span>
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm truncate">8컷 연속 촬영</div>
+            <div class="text-[11px] opacity-75 truncate hidden sm:block">컷 간격 10초</div>
+          </div>
+        </button>
+
+        <button data-step-nav="3" type="button" class="step-pill flex items-center gap-2 p-2.5 sm:p-3 rounded-2xl text-left transition border">
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0">3</span>
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm truncate">4컷 고르기 & 배치</div>
+            <div class="text-[11px] opacity-75 truncate hidden sm:block">베스트 4장 선택</div>
+          </div>
+        </button>
+
+        <button data-step-nav="4" type="button" class="step-pill flex items-center gap-2 p-2.5 sm:p-3 rounded-2xl text-left transition border">
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0">4</span>
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm truncate">꾸미기 & 출력</div>
+            <div class="text-[11px] opacity-75 truncate hidden sm:block">이모지·글자·CP1300 인쇄</div>
+          </div>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main class="flex-1">
+
+      <!-- =====================================================================
+           STEP 1: FRAME SELECTION (2*2 / 4*1 탭 분리)
+           ===================================================================== -->
+      <section id="step-1" class="step-panel animate-pop-in space-y-5">
+        <div class="bg-white/85 backdrop-blur-md rounded-3xl shadow-lg border border-white p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-700 mb-2">
+                STEP 01 · FRAME PICKER
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl text-slate-900">
+                프레임 유형 탭을 고르고 디자인을 선택해 주세요! 🎨
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">
+                <strong>2×2 프레임</strong> 또는 <strong>4×1 쌍둥이 스트립 프레임(좌·우 동일 2장 인쇄)</strong> 중 원하는 탭을 눌러 확인하세요. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-pink-600 font-semibold">frames/</code> 폴더에 PNG를 넣거나 아래 버튼으로 직접 추가할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <label class="cursor-pointer px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center gap-2">
+                <span>📂</span>
+                <span>현재 탭에 프레임 추가</span>
+                <input id="custom-frame-input" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Two Main Frame Category Tabs: 2x2 vs 4x1 (Twin Strip) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            <button id="tab-2x2" type="button" data-frame-tab="2x2"
+              class="frame-type-tab p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-gradient-to-r from-pink-500 to-purple-600 text-white border-pink-500 shadow-md">
+              <div>
+                <div class="font-display text-xl">2×2 네컷 프레임</div>
+                <div class="text-xs opacity-90 mt-0.5">4×6 인화지에 2×2 격자 4컷 구성</div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">2×2</span>
+            </button>
+
+            <button id="tab-4x1" type="button" data-frame-tab="4x1"
+              class="frame-type-tab p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-purple-300">
+              <div>
+                <div class="font-display text-xl">4×1 쌍둥이 스트립 (2개 동시 인쇄)</div>
+                <div class="text-xs text-slate-500 mt-0.5">4컷 세로 스트립을 좌·우 똑같이 2개 배치</div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold">4×1 × 2</span>
+            </button>
+          </div>
+
+          <!-- Frame Grid for Active Tab -->
+          <div id="frame-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 2: 8-CUT BURST CAMERA (총 8컷 촬영 · 컷 간격 10초)
+           ===================================================================== -->
+      <section id="step-2" class="step-panel hidden animate-pop-in space-y-5">
+        <div class="bg-white/85 backdrop-blur-md rounded-3xl shadow-lg border border-white p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700 mb-1">
+                STEP 02 · 8-CUT BURST CAMERA (10s INTERVAL)
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl text-slate-900">
+                총 8컷 연속 촬영! 10초 간격으로 포즈를 바꿔봐요 ✌️
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="back-to-step1-btn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
+                ← 프레임 변경
+              </button>
+              <button id="go-step3-btn" type="button" disabled
+                class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 disabled:from-slate-300 disabled:to-slate-300 text-white font-bold text-xs sm:text-sm shadow-md disabled:shadow-none transition active:scale-95">
+                4컷 고르러 가기 →
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Left/Center: Camera Stage -->
+            <div class="lg:col-span-8 space-y-3">
+              <div class="relative bg-slate-950 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] flex items-center justify-center border-4 border-white">
+                <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1] transition-transform duration-200"></video>
+
+                <!-- Fallback Upload / Demo Canvas when camera is unavailable -->
+                <div id="camera-fallback-box" class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 flex-col items-center justify-center text-center">
+                  <div class="text-5xl mb-3">📷</div>
+                  <h3 class="font-display text-xl sm:text-2xl mb-2">카메라를 사용할 수 없거나 권한이 꺼져 있어요</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 max-w-md mb-5">
+                    카메라 권한을 허용하거나, 테스트용 샘플 8컷을 만들거나 사진 파일을 선택해 바로 다음 단계로 넘어가 보세요!
+                  </p>
+                  <div class="flex flex-wrap gap-2.5 justify-center">
+                    <button id="retry-camera-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 font-bold text-sm transition active:scale-95">
+                      카메라 다시 연결
+                    </button>
+                    <button id="generate-sample-photos-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-purple-500 hover:bg-purple-600 font-bold text-sm transition active:scale-95">
+                      ✨ 테스트용 8컷 생성
+                    </button>
+                    <label class="cursor-pointer px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 font-bold text-sm transition active:scale-95">
+                      🖼️ 사진 파일로 채우기
+                      <input id="fallback-photo-upload" type="file" accept="image/*" multiple class="hidden" />
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Teacher Guide Overlay (Step 2 live camera guide) -->
+                <img id="teacher-camera-guide" alt="선생님 포즈 가이드"
+                  class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none z-[15] opacity-85" />
+
+                <!-- Countdown Overlay (Top-Right, no dark backdrop/blur) -->
+                <div id="countdown-overlay" class="hidden absolute top-14 right-3 z-20 flex flex-col items-end gap-1.5 pointer-events-none">
+                  <div id="countdown-number" class="font-display text-5xl sm:text-6xl leading-none px-4 py-2 rounded-2xl bg-slate-950/75 text-pink-300 border-2 border-pink-400/80 shadow-lg">10</div>
+                  <div id="countdown-subtext" class="px-3 py-1 rounded-full bg-pink-500/90 text-white font-bold text-xs shadow-sm">
+                    1번째 컷 준비!
+                  </div>
+                </div>
+
+                <!-- Shutter Flash Overlay -->
+                <div id="flash-overlay" class="hidden absolute inset-0 bg-white pointer-events-none"></div>
+
+                <!-- Top HUD Badges on Camera -->
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                  <span id="capture-counter-badge" class="px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md text-white font-bold text-xs sm:text-sm border border-white/15">
+                    촬영 완료: <span id="captured-count-text" class="text-pink-400">0</span> / 8컷
+                  </span>
+                  <span id="camera-status-badge" class="px-3 py-1.5 rounded-full bg-emerald-500/90 text-white font-bold text-xs">
+                    LIVE READY
+                  </span>
+                </div>
+              </div>
+
+              <!-- Camera Controls Bar -->
+              <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="mirror-toggle-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-bold text-xs sm:text-sm text-slate-700 transition active:scale-95 flex items-center gap-1.5">
+                    <span>🪞</span>
+                    <span>좌우반전: <strong id="mirror-status-label" class="text-pink-600">ON</strong></span>
+                  </button>
+
+                  <button id="switch-camera-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-bold text-xs sm:text-sm text-slate-700 transition active:scale-95 flex items-center gap-1.5">
+                    <span>🔄</span>
+                    <span>카메라 전환</span>
+                  </button>
+
+                  <div class="flex items-center gap-1.5 bg-purple-50 px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm">
+                    <span class="text-purple-800 font-extrabold">⏱️ 컷 간격: 10초 고정</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                  <button id="retake-all-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition active:scale-95">
+                    다시 찍기
+                  </button>
+                  <button id="start-burst-btn" type="button" class="flex-1 sm:flex-initial px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-display text-base sm:text-lg shadow-lg shadow-pink-500/30 transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>🎬</span>
+                    <span id="start-burst-label">8컷 연속 촬영 시작!</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Captured 8-Cut Strip -->
+            <div class="lg:col-span-4 bg-purple-50/70 rounded-3xl p-4 border border-purple-100">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
+                  <span>🎞️</span>
+                  <span>촬영된 컷 미리보기 (8장)</span>
+                </h3>
+                <span class="text-xs font-bold text-purple-600" id="strip-progress-label">0/8</span>
+              </div>
+
+              <div id="captured-8-grid" class="grid grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto custom-scroll pr-1">
+                <!-- 8 slots generated via JS -->
+              </div>
+
+              <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
+                * 각 컷 사이 <strong>10초 카운트다운</strong> 후 총 8장이 촬영됩니다. 8장이 완성되면 4컷 선택 화면으로 이동합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 3: SELECT & ARRANGE 4 PHOTOS (8장 중 4장 선택 & 배치)
+           ===================================================================== -->
+      <section id="step-3" class="step-panel hidden animate-pop-in space-y-5">
+        <div class="bg-white/85 backdrop-blur-md rounded-3xl shadow-lg border border-white p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 mb-1">
+                STEP 03 · SELECT 4 OF 8 & ARRANGE
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl text-slate-900">
+                8장 중 마음에 드는 4장을 골라 배치해요! 💖
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                4×1 쌍둥이 프레임을 고른 경우, 왼쪽 4컷을 배치하면 <strong>오른쪽·왼쪽 두 스트립에 똑같이 자동 반영</strong>됩니다. 칸 안의 사진은 <strong>드래그해서 위치 조절</strong>이 가능합니다!
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="back-to-step2-btn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
+                ← 다시 찍기
+              </button>
+              <button id="go-step4-btn" type="button"
+                class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95">
+                꾸미기 & 출력하기 →
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: 8 Captured Photos Selector -->
+            <div class="lg:col-span-7 bg-slate-50/90 rounded-3xl p-4 sm:p-5 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-slate-800 text-sm sm:text-base">
+                  📷 찍힌 사진 8장 (탭해서 선택/교체)
+                </h3>
+                <button id="auto-fill-4-btn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold text-xs transition active:scale-95">
+                  ✨ 앞 4장 자동 채우기
+                </button>
+              </div>
+
+              <div id="step3-8-gallery" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <!-- Populated dynamically via JS -->
+              </div>
+
+              <!-- Selected Slot Framing Controls -->
+              <div class="mt-5 bg-white rounded-2xl p-4 border border-purple-100 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="font-bold text-xs sm:text-sm text-purple-900">
+                    🔍 선택된 <span id="active-slot-label" class="px-2 py-0.5 rounded-lg bg-pink-100 text-pink-700">1번 칸</span> 사진 구도 조절
+                  </span>
+                  <button id="reset-slot-transform-btn" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+                    구도 초기화
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <label class="flex justify-between text-slate-600 font-semibold mb-1">
+                      <span>확대 / 축소 (Zoom)</span>
+                      <span id="slot-zoom-val">1.0x</span>
+                    </label>
+                    <input id="slot-zoom-slider" type="range" min="1" max="2.2" step="0.05" value="1" class="w-full festival-slider" />
+                  </div>
+                  <div class="flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-4">
+                    <button id="clear-active-slot-btn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold transition">
+                      이 칸 비우기
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive 4-Cut Frame Preview (4x6" ratio) -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="w-full max-w-[360px] bg-white rounded-3xl p-4 shadow-xl border-2 border-purple-100">
+                <div class="text-center text-xs font-bold text-slate-500 mb-2.5">
+                  캐논 CP1300 (4×6") 프레임 미리보기 · 칸 선택 후 드래그
+                </div>
+
+                <div id="step3-frame-stage" class="relative w-full aspect-[2/3] bg-slate-100 rounded-2xl overflow-hidden select-none shadow-inner">
+                  <div id="step3-slots-layer" class="absolute inset-0"></div>
+                  <img id="step3-frame-overlay" alt="선택된 프레임" class="relative z-10 w-full h-full object-fill pointer-events-none" />
+                </div>
+
+                <div class="grid grid-cols-4 gap-1.5 mt-3" id="step3-slot-pills">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 4: DECORATE & PRINT FOR CANON SELPHY CP1300
+           ===================================================================== -->
+      <section id="step-4" class="step-panel hidden animate-pop-in space-y-5">
+        <div class="bg-white/85 backdrop-blur-md rounded-3xl shadow-lg border border-white p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-700 mb-1">
+                STEP 04 · DECORATE & CANON CP1300 PRINT
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl text-slate-900">
+                이모지 & 글자로 꾸미고 캐논 CP1300으로 출력해요! 🖨️✨
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                이모지나 문구를 누르면 <strong>선택 테두리</strong>가 표시되며, 드래그로 이동하고 크기/회전을 조절한 뒤 인쇄할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="back-to-step3-btn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
+                ← 사진 다시 고르기
+              </button>
+              <button id="download-photo-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center gap-1.5">
+                <span>💾</span>
+                <span>이미지 저장</span>
+              </button>
+              <button id="print-canon-btn" type="button" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-display text-base shadow-lg shadow-rose-500/30 transition active:scale-95 flex items-center gap-2">
+                <span>🖨️</span>
+                <span>CP1300 출력하기</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: Live Decorated Canvas Preview -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="w-full max-w-[380px] bg-white rounded-3xl p-3.5 shadow-xl border-2 border-pink-100">
+                <div class="relative w-full aspect-[2/3] rounded-2xl overflow-hidden bg-slate-100 select-none touch-none" id="decorate-stage">
+                  <canvas id="final-canvas" class="w-full h-full block"></canvas>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-[11px] text-slate-500 px-1">
+                  <span>💡 이모지·글자 터치 시 선택 테두리 표시</span>
+                  <span id="sticker-count-badge" class="font-bold text-pink-600">스티커 0개</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Filters, Selected Sticker Inspector, Text & Emojis -->
+            <div class="lg:col-span-7 space-y-4">
+
+              <!-- 1. Special Effects / Color Filters -->
+              <div class="bg-slate-50/90 rounded-3xl p-4 border border-slate-200/80">
+                <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3 flex items-center gap-1.5">
+                  <span>🌈</span>
+                  <span>특수 효과 / 색감 필터</span>
+                </h3>
+                <div id="filter-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <!-- 2. Selected Sticker Inspector (Active Selection Highlight & Controls) -->
+              <div id="selected-sticker-panel" class="hidden bg-gradient-to-r from-pink-50 via-rose-50 to-purple-50 rounded-3xl p-4 border-2 border-pink-500 shadow-md ring-4 ring-pink-200/60">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-pink-600 text-white text-[11px] font-black">
+                      선택됨
+                    </span>
+                    <span id="selected-sticker-preview-chip" class="px-2.5 py-1 rounded-xl bg-white border-2 border-pink-400 font-bold text-sm text-slate-900">
+                      ✨
+                    </span>
+                  </div>
+                  <button id="delete-sticker-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition active:scale-95 flex items-center gap-1">
+                    <span>🗑️</span>
+                    <span>선택 삭제</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white/80 p-2.5 rounded-2xl border border-pink-100">
+                    <label class="flex justify-between font-bold text-slate-700 mb-1.5">
+                      <span>크기 조절</span>
+                      <span id="sticker-scale-label" class="text-pink-600">1.0x</span>
+                    </label>
+                    <input id="sticker-scale-slider" type="range" min="0.4" max="2.6" step="0.05" value="1" class="w-full festival-slider" />
+                  </div>
+                  <div class="bg-white/80 p-2.5 rounded-2xl border border-pink-100">
+                    <label class="flex justify-between font-bold text-slate-700 mb-1.5">
+                      <span>회전 각도</span>
+                      <span id="sticker-rotate-label" class="text-purple-600">0°</span>
+                    </label>
+                    <input id="sticker-rotate-slider" type="range" min="-180" max="180" step="5" value="0" class="w-full festival-slider" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Custom Text Sticker Adder -->
+              <div class="bg-slate-50/90 rounded-3xl p-4 border border-slate-200/80">
+                <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-2.5 flex items-center gap-1.5">
+                  <span>✍️</span>
+                  <span>글자 / 축제 문구 추가</span>
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                  <input id="custom-text-input" type="text" maxlength="20" placeholder="예: 우리 반 축제 최고! 🎉"
+                    class="flex-1 min-w-[180px] px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pink-400" />
+                  <select id="custom-text-color" class="px-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 focus:outline-none">
+                    <option value="#ffffff">🤍 화이트</option>
+                    <option value="#ff2e93">💗 핫핑크</option>
+                    <option value="#fde047">💛 옐로우</option>
+                    <option value="#38bdf8">💙 스카이</option>
+                    <option value="#1e1b4b">🖤 네이비</option>
+                  </select>
+                  <button id="add-text-sticker-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-xs transition active:scale-95">
+                    추가하기
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4. Categorized Emoji Palette -->
+              <div class="bg-slate-50/90 rounded-3xl p-4 border border-slate-200/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
+                    <span>😍</span>
+                    <span>이모지 스티커 (누르면 바로 추가!)</span>
+                  </h3>
+                  <div id="emoji-category-tabs" class="flex flex-wrap gap-1">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+                <div id="emoji-palette-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-2 max-h-44 overflow-y-auto custom-scroll pr-1">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <!-- Canon SELPHY CP1300 Helper Note -->
+              <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
+                <strong>🖨️ 캐논 SELPHY CP1300 인쇄 팁:</strong> 출력 용지 비율(4×6인치 / 100×148mm 포스트카드 규격)에 맞춘 세로 2:3 고화질 이미지로 생성됩니다. 인쇄 창에서 <strong>Canon SELPHY CP1300</strong>을 선택하고 <strong>여백 없음(Borderless)</strong> 및 <strong>세로 방향</strong>으로 인쇄해 주세요. 4×1 쌍둥이 스트립은 가운데를 자르면 똑같은 스트립 2장이 나옵니다!
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION JAVASCRIPT
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      // Twin 4x1 strip slots (Left strip = slots 0..3, Right strip = same 4 photos 0..3)
+      const TWIN_4X1_SLOTS = [
+        { x: 0.0455, y: 0.0200, w: 0.435, h: 0.206, photoSlot: 0 },
+        { x: 0.0455, y: 0.2391, w: 0.435, h: 0.206, photoSlot: 1 },
+        { x: 0.0455, y: 0.4577, w: 0.435, h: 0.206, photoSlot: 2 },
+        { x: 0.0455, y: 0.6768, w: 0.435, h: 0.206, photoSlot: 3 },
+        { x: 0.5455, y: 0.0200, w: 0.435, h: 0.206, photoSlot: 0 },
+        { x: 0.5455, y: 0.2391, w: 0.435, h: 0.206, photoSlot: 1 },
+        { x: 0.5455, y: 0.4577, w: 0.435, h: 0.206, photoSlot: 2 },
+        { x: 0.5455, y: 0.6768, w: 0.435, h: 0.206, photoSlot: 3 },
+      ];
+
+      const GRID_2X2_SLOTS = [
+        { x: 0.065, y: 0.075, w: 0.415, h: 0.355, photoSlot: 0 },
+        { x: 0.520, y: 0.075, w: 0.415, h: 0.355, photoSlot: 1 },
+        { x: 0.065, y: 0.455, w: 0.415, h: 0.355, photoSlot: 2 },
+        { x: 0.520, y: 0.455, w: 0.415, h: 0.355, photoSlot: 3 },
+      ];
+
+      const CONFIG = {
+        TOTAL_SHOTS: 8,
+        SELECT_COUNT: 4,
+        SHOT_INTERVAL_SECONDS: 10,
+        // 4x6 inch at 300 DPI (1200x1800, 2:3 aspect ratio) for Canon SELPHY CP1300
+        EXPORT_WIDTH: 2400,
+        EXPORT_HEIGHT: 3600,
+
+        FRAMES: [
+          // --- 2x2 Frames (2 versions: Grid & Diagonal) ---
+          {
+            id: 'frame-2x2-grid',
+            name: '정사각형 바둑판 2×2',
+            badge: '2×2 바둑판',
+            category: '2x2',
+            src: 'frames/2x2_grid.png',
+            slots: [
+              { x: 0.0271, y: 0.0349, w: 0.4547, h: 0.4079, photoSlot: 0 },
+              { x: 0.5182, y: 0.0349, w: 0.4547, h: 0.4079, photoSlot: 1 },
+              { x: 0.0271, y: 0.4577, w: 0.4547, h: 0.4079, photoSlot: 2 },
+              { x: 0.5182, y: 0.4577, w: 0.4547, h: 0.4079, photoSlot: 3 },
+            ],
+            fallbackTheme: {
+              bgStart: '#f8fafc',
+              bgEnd: '#e2e8f0',
+              accent: '#ec4899',
+              title: '2×2 GRID',
+              footer: 'CANON CP1300'
+            }
+          },
+          {
+            id: 'frame-2x2-diag',
+            name: '대각선 계단식 2×2',
+            badge: '2×2 대각선',
+            category: '2x2',
+            src: 'frames/2x2_diag.png',
+            slots: [
+              { x: 0.0271, y: 0.0338, w: 0.4547, h: 0.4079, photoSlot: 0 },
+              { x: 0.5182, y: 0.1424, w: 0.4547, h: 0.4079, photoSlot: 1 },
+              { x: 0.0271, y: 0.4497, w: 0.4547, h: 0.4079, photoSlot: 2 },
+              { x: 0.5182, y: 0.5584, w: 0.4547, h: 0.4079, photoSlot: 3 },
+            ],
+            fallbackTheme: {
+              bgStart: '#fdf2f8',
+              bgEnd: '#ede9fe',
+              accent: '#8b5cf6',
+              title: '2×2 DIAGONAL',
+              footer: 'CANON CP1300'
+            }
+          },
+
+          // --- 1x4 (Twin 4x1 Strip) Frames (2 versions: Top & Bottom aligned) ---
+          {
+            id: 'frame-4x1-top',
+            name: '위쪽 정렬 1×4 쌍둥이 (×2)',
+            badge: '1×4 상단',
+            category: '4x1',
+            src: 'frames/4x1_top.png',
+            slots: [
+              { x: 0.0455, y: 0.0200, w: 0.435, h: 0.206, photoSlot: 0 },
+              { x: 0.0455, y: 0.2391, w: 0.435, h: 0.206, photoSlot: 1 },
+              { x: 0.0455, y: 0.4577, w: 0.435, h: 0.206, photoSlot: 2 },
+              { x: 0.0455, y: 0.6768, w: 0.435, h: 0.206, photoSlot: 3 },
+              { x: 0.5455, y: 0.0200, w: 0.435, h: 0.206, photoSlot: 0 },
+              { x: 0.5455, y: 0.2391, w: 0.435, h: 0.206, photoSlot: 1 },
+              { x: 0.5455, y: 0.4577, w: 0.435, h: 0.206, photoSlot: 2 },
+              { x: 0.5455, y: 0.6768, w: 0.435, h: 0.206, photoSlot: 3 },
+            ],
+            fallbackTheme: {
+              bgStart: '#ffe4e6',
+              bgEnd: '#fae8ff',
+              accent: '#db2777',
+              title: '1×4 TOP TWIN',
+              footer: 'CANON CP1300'
+            }
+          },
+          {
+            id: 'frame-4x1-bottom',
+            name: '아래쪽 정렬 1×4 쌍둥이 (×2)',
+            badge: '1×4 하단',
+            category: '4x1',
+            src: 'frames/4x1_bot.png',
+            slots: [
+              { x: 0.0455, y: 0.1196, w: 0.435, h: 0.206, photoSlot: 0 },
+              { x: 0.0455, y: 0.3387, w: 0.435, h: 0.206, photoSlot: 1 },
+              { x: 0.0455, y: 0.5572, w: 0.435, h: 0.206, photoSlot: 2 },
+              { x: 0.0455, y: 0.7763, w: 0.435, h: 0.206, photoSlot: 3 },
+              { x: 0.5455, y: 0.1196, w: 0.435, h: 0.206, photoSlot: 0 },
+              { x: 0.5455, y: 0.3387, w: 0.435, h: 0.206, photoSlot: 1 },
+              { x: 0.5455, y: 0.5572, w: 0.435, h: 0.206, photoSlot: 2 },
+              { x: 0.5455, y: 0.7763, w: 0.435, h: 0.206, photoSlot: 3 },
+            ],
+            fallbackTheme: {
+              bgStart: '#bae6fd',
+              bgEnd: '#e0f2fe',
+              accent: '#0284c7',
+              title: '1×4 BOTTOM TWIN',
+              footer: 'CANON CP1300'
+            }
+          },
+          // --- Teacher Collab Frames (2x2 & 1x4, auto-detected by TEACHER keyword) ---
+          {
+            id: 'frame-2x2-TEACHER-grid',
+            name: '선생님과 함께 2×2 [TEACHER]',
+            badge: '쌤콜라보 2×2',
+            category: '2x2',
+            src: 'frames/2x2_grid.png',
+            teacherMode: true,
+            teacherOverlays: [
+              'frames/teacher/pose_1.png',
+              'frames/teacher/pose_2.png',
+              'frames/teacher/pose_3.png',
+              'frames/teacher/pose_4.png',
+            ],
+            slots: [
+              { x: 0.0271, y: 0.0349, w: 0.4547, h: 0.4079, photoSlot: 0 },
+              { x: 0.5182, y: 0.0349, w: 0.4547, h: 0.4079, photoSlot: 1 },
+              { x: 0.0271, y: 0.4577, w: 0.4547, h: 0.4079, photoSlot: 2 },
+              { x: 0.5182, y: 0.4577, w: 0.4547, h: 0.4079, photoSlot: 3 },
+            ],
+            fallbackTheme: {
+              bgStart: '#fef3c7',
+              bgEnd: '#fce7f3',
+              accent: '#e11d48',
+              title: 'TEACHER 2×2',
+              footer: 'CANON CP1300'
+            }
+          },
+          {
+            id: 'frame-4x1-TEACHER-top',
+            name: '선생님과 함께 1×4 상단 [TEACHER]',
+            badge: '쌤콜라보 1×4',
+            category: '4x1',
+            src: 'frames/4x1_top.png',
+            teacherMode: true,
+            teacherOverlays: [
+              'frames/teacher/pose_1.png',
+              'frames/teacher/pose_2.png',
+              'frames/teacher/pose_3.png',
+              'frames/teacher/pose_4.png',
+            ],
+            slots: [
+              { x: 0.0455, y: 0.0200, w: 0.435, h: 0.206, photoSlot: 0 },
+              { x: 0.0455, y: 0.2391, w: 0.435, h: 0.206, photoSlot: 1 },
+              { x: 0.0455, y: 0.4577, w: 0.435, h: 0.206, photoSlot: 2 },
+              { x: 0.0455, y: 0.6768, w: 0.435, h: 0.206, photoSlot: 3 },
+              { x: 0.5455, y: 0.0200, w: 0.435, h: 0.206, photoSlot: 0 },
+              { x: 0.5455, y: 0.2391, w: 0.435, h: 0.206, photoSlot: 1 },
+              { x: 0.5455, y: 0.4577, w: 0.435, h: 0.206, photoSlot: 2 },
+              { x: 0.5455, y: 0.6768, w: 0.435, h: 0.206, photoSlot: 3 },
+            ],
+            fallbackTheme: {
+              bgStart: '#e0e7ff',
+              bgEnd: '#fae8ff',
+              accent: '#7c3aed',
+              title: 'TEACHER 1×4',
+              footer: 'CANON CP1300'
+            }
+          }
+        ],
+
+        FILTERS: [
+          { id: 'none', name: '원본', icon: '✨', css: 'none' },
+          { id: 'vivid', name: '화사한 축제', icon: '🌸', css: 'saturate(1.35) contrast(1.06) brightness(1.05)' },
+          { id: 'warm', name: '따뜻한 필름', icon: '🎞️', css: 'sepia(0.28) contrast(1.05) brightness(1.03) saturate(1.15)' },
+          { id: 'bw', name: '시크 흑백', icon: '🖤', css: 'grayscale(1) contrast(1.18) brightness(1.02)' },
+          { id: 'dreamy', name: '뽀샤시 몽환', icon: '☁️', css: 'brightness(1.1) contrast(0.92) saturate(1.18)' },
+          { id: 'cool', name: '청량 쿨톤', icon: '🧊', css: 'hue-rotate(-12deg) saturate(1.2) brightness(1.04)' },
+        ],
+
+        EMOJI_CATEGORIES: {
+          '하트·반짝': ['💖', '💕', '💘', '💝', '✨', '⭐', '🌟', '💫', '🎀', '👑', '🌸', '🌷', '🦋', '🌈', '🔥', '💯'],
+          '축제·파티': ['🎉', '🎊', '🎈', '🥳', '🤩', '😎', '✌️', '🫶', '📸', '🎤', '🎶', '🍭', '🍓', '🧸', '🦄', '🍀'],
+          '표정·동물': ['😊', '😂', '🥰', '😍', '😜', '🤗', '🐱', '🐶', '🐰', '🐻', '🦊', '🐸', '🐧', '🐥', '🐨', '🐯'],
+        }
+      };
+
+
+      // Teacher collab frame identifier (put this keyword in frame.id or frame.name)
+      const TEACHER_FRAME_KEYWORD = 'TEACHER';
+
+      const TEACHER_POSE_GUIDES = [
+        'frames/teacher/pose_1.png', // 1~2번 컷 (1번 칸 포즈)
+        'frames/teacher/pose_2.png', // 3~4번 컷 (2번 칸 포즈)
+        'frames/teacher/pose_3.png', // 5~6번 컷 (3번 칸 포즈)
+        'frames/teacher/pose_4.png', // 7~8번 컷 (4번 칸 포즈)
+      ];
+
+      function isTeacherFrame(frame) {
+        if (!frame) return false;
+        if (frame.teacherMode === true) return true;
+        const kw = TEACHER_FRAME_KEYWORD.toUpperCase();
+        return (
+          String(frame.id || '').toUpperCase().includes(kw) ||
+          String(frame.name || '').toUpperCase().includes(kw)
+        );
+      }
+
+      function getTeacherGroupForShot(shotIdx) {
+        return Math.floor(clamp(shotIdx, 0, CONFIG.TOTAL_SHOTS - 1) / 2); // 0,1->0; 2,3->1; 4,5->2; 6,7->3
+      }
+
+      function getTeacherOverlaySrc(frame, shotIdx) {
+        const group = getTeacherGroupForShot(shotIdx);
+        const list = (frame && Array.isArray(frame.teacherOverlays) && frame.teacherOverlays.length)
+          ? frame.teacherOverlays
+          : TEACHER_POSE_GUIDES;
+        return list[group % list.length];
+      }
+
+      function updateTeacherCameraGuide(shotIdx) {
+        const frame = getSelectedFrame();
+        const guideEl = document.getElementById('teacher-camera-guide');
+        if (!guideEl) return;
+        if (!isTeacherFrame(frame)) {
+          guideEl.classList.add('hidden');
+          guideEl.removeAttribute('src');
+          return;
+        }
+        const src = getTeacherOverlaySrc(frame, shotIdx);
+        guideEl.src = src;
+        guideEl.onerror = () => {
+          guideEl.classList.add('hidden');
+        };
+        guideEl.onload = () => {
+          guideEl.classList.remove('hidden');
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // APPLICATION STATE
+      // -----------------------------------------------------------------------
+      const state = {
+        currentStep: 1,
+        activeFrameTab: '2x2', // '2x2' | '4x1'
+        frames: [],
+        selectedFrameId: null,
+
+        // Step 2: Camera & 8-cut capture (10s interval)
+        stream: null,
+        facingMode: 'user',
+        isMirrored: true,
+        isCapturingBurst: false,
+        burstTimerId: null,
+        burstIntervalId: null,
+        capturedPhotos: [], // up to 8
+
+        // Step 3: 4 logical photo slots (0..3)
+        slotAssignments: [
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+        ],
+        activeSlotIndex: 0,
+
+        // Step 4: Filter & Stickers
+        selectedFilterId: 'none',
+        stickers: [],
+        selectedStickerId: null,
+        activeEmojiCategory: '하트·반짝',
+        lastExportDataUrl: ''
+      };
+
+      const photoImageCache = new Map();
+
+      // -----------------------------------------------------------------------
+      // DOM REFERENCES
+      // -----------------------------------------------------------------------
+      const dom = {
+        stepNavs: document.querySelectorAll('[data-step-nav]'),
+        stepPanels: {
+          1: document.getElementById('step-1'),
+          2: document.getElementById('step-2'),
+          3: document.getElementById('step-3'),
+          4: document.getElementById('step-4'),
+        },
+        resetAllBtn: document.getElementById('reset-all-btn'),
+
+        // Step 1
+        frameTypeTabs: document.querySelectorAll('[data-frame-tab]'),
+        frameGrid: document.getElementById('frame-grid'),
+        customFrameInput: document.getElementById('custom-frame-input'),
+
+        // Step 2
+        backToStep1Btn: document.getElementById('back-to-step1-btn'),
+        goStep3Btn: document.getElementById('go-step3-btn'),
+        video: document.getElementById('camera-video'),
+        cameraFallbackBox: document.getElementById('camera-fallback-box'),
+        retryCameraBtn: document.getElementById('retry-camera-btn'),
+        generateSamplePhotosBtn: document.getElementById('generate-sample-photos-btn'),
+        fallbackPhotoUpload: document.getElementById('fallback-photo-upload'),
+        countdownOverlay: document.getElementById('countdown-overlay'),
+        countdownNumber: document.getElementById('countdown-number'),
+        countdownSubtext: document.getElementById('countdown-subtext'),
+        flashOverlay: document.getElementById('flash-overlay'),
+        capturedCountText: document.getElementById('captured-count-text'),
+        cameraStatusBadge: document.getElementById('camera-status-badge'),
+        mirrorToggleBtn: document.getElementById('mirror-toggle-btn'),
+        mirrorStatusLabel: document.getElementById('mirror-status-label'),
+        switchCameraBtn: document.getElementById('switch-camera-btn'),
+        retakeAllBtn: document.getElementById('retake-all-btn'),
+        startBurstBtn: document.getElementById('start-burst-btn'),
+        startBurstLabel: document.getElementById('start-burst-label'),
+        captured8Grid: document.getElementById('captured-8-grid'),
+        stripProgressLabel: document.getElementById('strip-progress-label'),
+
+        // Step 3
+        backToStep2Btn: document.getElementById('back-to-step2-btn'),
+        goStep4Btn: document.getElementById('go-step4-btn'),
+        step38Gallery: document.getElementById('step3-8-gallery'),
+        autoFill4Btn: document.getElementById('auto-fill-4-btn'),
+        activeSlotLabel: document.getElementById('active-slot-label'),
+        slotZoomSlider: document.getElementById('slot-zoom-slider'),
+        slotZoomVal: document.getElementById('slot-zoom-val'),
+        resetSlotTransformBtn: document.getElementById('reset-slot-transform-btn'),
+        clearActiveSlotBtn: document.getElementById('clear-active-slot-btn'),
+        step3FrameStage: document.getElementById('step3-frame-stage'),
+        step3SlotsLayer: document.getElementById('step3-slots-layer'),
+        step3FrameOverlay: document.getElementById('step3-frame-overlay'),
+        step3SlotPills: document.getElementById('step3-slot-pills'),
+
+        // Step 4
+        backToStep3Btn: document.getElementById('back-to-step3-btn'),
+        downloadPhotoBtn: document.getElementById('download-photo-btn'),
+        printCanonBtn: document.getElementById('print-canon-btn'),
+        decorateStage: document.getElementById('decorate-stage'),
+        finalCanvas: document.getElementById('final-canvas'),
+        stickerCountBadge: document.getElementById('sticker-count-badge'),
+        filterButtonsGrid: document.getElementById('filter-buttons-grid'),
+        selectedStickerPanel: document.getElementById('selected-sticker-panel'),
+        selectedStickerPreviewChip: document.getElementById('selected-sticker-preview-chip'),
+        stickerScaleSlider: document.getElementById('sticker-scale-slider'),
+        stickerScaleLabel: document.getElementById('sticker-scale-label'),
+        stickerRotateSlider: document.getElementById('sticker-rotate-slider'),
+        stickerRotateLabel: document.getElementById('sticker-rotate-label'),
+        deleteStickerBtn: document.getElementById('delete-sticker-btn'),
+        customTextInput: document.getElementById('custom-text-input'),
+        customTextColor: document.getElementById('custom-text-color'),
+        addTextStickerBtn: document.getElementById('add-text-sticker-btn'),
+        emojiCategoryTabs: document.getElementById('emoji-category-tabs'),
+        emojiPaletteGrid: document.getElementById('emoji-palette-grid'),
+
+        // Print
+        printTargetImg: document.getElementById('print-target-img'),
+
+        // Toast & Modal
+        toastContainer: document.getElementById('toast-container'),
+        modalBackdrop: document.getElementById('modal-backdrop'),
+        modalIcon: document.getElementById('modal-icon'),
+        modalTitle: document.getElementById('modal-title'),
+        modalMessage: document.getElementById('modal-message'),
+        modalCancelBtn: document.getElementById('modal-cancel-btn'),
+        modalConfirmBtn: document.getElementById('modal-confirm-btn'),
+      };
+
+      // -----------------------------------------------------------------------
+      // UI HELPERS
+      // -----------------------------------------------------------------------
+      function showToast(message, type = 'info') {
+        const colors = {
+          info: 'bg-slate-900 text-white border-slate-700',
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          warn: 'bg-amber-500 text-slate-950 border-amber-400',
+          error: 'bg-rose-600 text-white border-rose-500',
+        };
+        const toast = document.createElement('div');
+        toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold text-center animate-pop-in ${colors[type] || colors.info}`;
+        toast.textContent = message;
+        dom.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2600);
+      }
+
+      function showModal({ icon = '🎉', title = '알림', message = '', confirmText = '확인', cancelText = '취소', showCancel = true }) {
+        return new Promise((resolve) => {
+          dom.modalIcon.textContent = icon;
+          dom.modalTitle.textContent = title;
+          dom.modalMessage.textContent = message;
+          dom.modalConfirmBtn.textContent = confirmText;
+          dom.modalCancelBtn.textContent = cancelText;
+          dom.modalCancelBtn.style.display = showCancel ? 'block' : 'none';
+
+          dom.modalBackdrop.classList.remove('hidden');
+          dom.modalBackdrop.classList.add('flex');
+
+          const cleanup = (result) => {
+            dom.modalBackdrop.classList.add('hidden');
+            dom.modalBackdrop.classList.remove('flex');
+            dom.modalConfirmBtn.removeEventListener('click', onConfirm);
+            dom.modalCancelBtn.removeEventListener('click', onCancel);
+            resolve(result);
+          };
+
+          const onConfirm = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+
+          dom.modalConfirmBtn.addEventListener('click', onConfirm);
+          dom.modalCancelBtn.addEventListener('click', onCancel);
+        });
+      }
+
+      function playShutterSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          const bufferSize = ctx.sampleRate * 0.06;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1800, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+
+          setTimeout(() => ctx.close().catch(() => {}), 180);
+        } catch {
+          // ignore
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STEP NAVIGATION
+      // -----------------------------------------------------------------------
+      function goToStep(stepNumber) {
+        if (stepNumber === 2 && !getSelectedFrame()) {
+          showToast('먼저 원하는 프레임을 선택해 주세요!', 'warn');
+          return;
+        }
+        if (stepNumber === 3 && state.capturedPhotos.length === 0) {
+          showToast('먼저 8컷 사진을 촬영하거나 테스트 사진을 준비해 주세요!', 'warn');
+          return;
+        }
+        if (stepNumber === 4) {
+          const hasAnyPhoto = state.slotAssignments.some((s) => s.photoIndex !== null);
+          if (!hasAnyPhoto) {
+            autoFillFirstFourSlots();
+          }
+        }
+
+        if (state.currentStep === 2 && stepNumber !== 2) {
+          stopBurstCapture(false);
+          stopCameraStream();
+        }
+
+        state.currentStep = stepNumber;
+
+        Object.entries(dom.stepPanels).forEach(([num, el]) => {
+          el.classList.toggle('hidden', Number(num) !== stepNumber);
+        });
+
+        updateStepperUI();
+
+        if (stepNumber === 2) {
+          startCameraStream();
+          renderCaptured8Grid();
+        } else if (stepNumber === 3) {
+          renderStep3Gallery();
+          renderStep3FrameStage();
+          syncSlotTransformControls();
+        } else if (stepNumber === 4) {
+          renderFinalCanvas({ includeSelectionGuide: true });
+          renderStickerInspector();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateStepperUI() {
+        dom.stepNavs.forEach((btn) => {
+          const step = Number(btn.dataset.stepNav);
+          const badge = btn.querySelector('span');
+          btn.classList.remove(
+            'bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white', 'border-transparent', 'shadow-md',
+            'bg-emerald-50', 'text-emerald-800', 'border-emerald-200',
+            'bg-slate-50', 'text-slate-400', 'border-slate-200/70'
+          );
+          badge.classList.remove('bg-white/25', 'text-white', 'bg-emerald-500', 'bg-slate-200', 'text-slate-600');
+
+          if (step === state.currentStep) {
+            btn.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white', 'border-transparent', 'shadow-md');
+            badge.classList.add('bg-white/25', 'text-white');
+          } else if (step < state.currentStep) {
+            btn.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            badge.classList.add('bg-emerald-500', 'text-white');
+          } else {
+            btn.classList.add('bg-slate-50', 'text-slate-500', 'border-slate-200/70');
+            badge.classList.add('bg-slate-200', 'text-slate-600');
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // STEP 1: FRAME SELECTION (2*2 / 4*1 TABS)
+      // -----------------------------------------------------------------------
+      function getSelectedFrame() {
+        return state.frames.find((f) => f.id === state.selectedFrameId) || null;
+      }
+
+      function createFallbackFrameDataUrl(frameCfg) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 1200;
+        const ctx = canvas.getContext('2d');
+
+        const theme = frameCfg.fallbackTheme || {
+          bgStart: '#ffe4e6',
+          bgEnd: '#e0e7ff',
+          accent: '#ec4899',
+          title: 'FESTIVAL 4-CUT',
+          footer: 'CANON CP1300'
+        };
+
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, theme.bgStart);
+        grad.addColorStop(1, theme.bgEnd);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Outer border
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 10;
+        roundRectPath(ctx, 20, 20, canvas.width - 40, canvas.height - 40, 32);
+        ctx.stroke();
+
+        // Center dashed cut guide for twin 4x1 strip frames
+        if (frameCfg.category === '4x1') {
+          ctx.save();
+          ctx.strokeStyle = theme.accent;
+          ctx.lineWidth = 4;
+          ctx.setLineDash([14, 10]);
+          ctx.beginPath();
+          ctx.moveTo(canvas.width / 2, 32);
+          ctx.lineTo(canvas.width / 2, canvas.height - 32);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Cut out photo slots cleanly
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        frameCfg.slots.forEach((slot) => {
+          const sx = slot.x * canvas.width;
+          const sy = slot.y * canvas.height;
+          const sw = slot.w * canvas.width;
+          const sh = slot.h * canvas.height;
+          roundRectPath(ctx, sx, sy, sw, sh, 18);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // Slot borders
+        frameCfg.slots.forEach((slot) => {
+          const sx = slot.x * canvas.width;
+          const sy = slot.y * canvas.height;
+          const sw = slot.w * canvas.width;
+          const sh = slot.h * canvas.height;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 5;
+          roundRectPath(ctx, sx, sy, sw, sh, 18);
+          ctx.stroke();
+        });
+
+        const isDark = theme.bgStart.startsWith('#1') || theme.bgStart.startsWith('#0');
+        ctx.fillStyle = isDark ? '#ffffff' : '#1e1b4b';
+        ctx.font = `bold ${frameCfg.category === '4x1' ? 26 : 34}px "Jua", "Noto Sans KR", sans-serif`;
+        ctx.textAlign = 'center';
+        if (frameCfg.category === '4x1') {
+          ctx.fillText(theme.title, canvas.width * 0.26, 52);
+          ctx.fillText(theme.title, canvas.width * 0.74, 52);
+          ctx.font = 'bold 20px "Noto Sans KR", sans-serif';
+          ctx.fillStyle = isDark ? '#e2e8f0' : '#475569';
+          ctx.fillText(theme.footer, canvas.width * 0.26, canvas.height - 34);
+          ctx.fillText(theme.footer, canvas.width * 0.74, canvas.height - 34);
+        } else {
+          ctx.fillText(theme.title, canvas.width / 2, 62);
+          ctx.font = 'bold 24px "Noto Sans KR", sans-serif';
+          ctx.fillStyle = isDark ? '#e2e8f0' : '#475569';
+          ctx.fillText(theme.footer, canvas.width / 2, canvas.height - 44);
+        }
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function loadImageFromSrc(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = (err) => reject(err);
+          img.src = src;
+        });
+      }
+
+      async function initFrames() {
+        const loadedList = [];
+
+        for (const cfg of CONFIG.FRAMES) {
+          try {
+            const img = await loadImageFromSrc(cfg.src);
+            loadedList.push({
+              ...cfg,
+              imgElement: img,
+              previewDataUrl: cfg.src,
+              isFallback: false,
+            });
+          } catch {
+            const fallbackUrl = createFallbackFrameDataUrl(cfg);
+            const fallbackImg = await loadImageFromSrc(fallbackUrl);
+            loadedList.push({
+              ...cfg,
+              imgElement: fallbackImg,
+              previewDataUrl: fallbackUrl,
+              isFallback: true,
+            });
+          }
+        }
+
+        state.frames = loadedList;
+        updateFrameTabUI();
+        renderFrameGrid();
+      }
+
+      function updateFrameTabUI() {
+        dom.frameTypeTabs.forEach((btn) => {
+          const isActive = btn.dataset.frameTab === state.activeFrameTab;
+          btn.className = isActive
+            ? 'frame-type-tab p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-gradient-to-r from-pink-500 to-purple-600 text-white border-pink-500 shadow-md'
+            : 'frame-type-tab p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-purple-300';
+
+          const pill = btn.querySelector('span:last-child');
+          if (pill) {
+            pill.className = isActive
+              ? 'px-3 py-1 rounded-full bg-white/20 text-white text-xs font-extrabold'
+              : 'px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold';
+          }
+          const sub = btn.querySelector('div > div:last-child');
+          if (sub) {
+            sub.className = isActive ? 'text-xs opacity-90 mt-0.5' : 'text-xs text-slate-500 mt-0.5';
+          }
+        });
+      }
+
+      dom.frameTypeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeFrameTab = btn.dataset.frameTab;
+          updateFrameTabUI();
+          renderFrameGrid();
+        });
+      });
+
+      function renderFrameGrid() {
+        dom.frameGrid.innerHTML = '';
+        const filteredFrames = state.frames.filter((f) => f.category === state.activeFrameTab);
+
+        filteredFrames.forEach((frame, idx) => {
+          const isSelected = frame.id === state.selectedFrameId;
+          const card = document.createElement('div');
+          card.className = `group relative rounded-3xl p-3.5 transition-all cursor-pointer border-2 flex flex-col justify-between ${
+            isSelected
+              ? 'bg-gradient-to-b from-pink-50 to-purple-50 border-pink-500 shadow-xl scale-[1.01]'
+              : 'bg-white border-slate-100 hover:border-purple-300 shadow-md hover:shadow-lg'
+          }`;
+
+          const previewBox = document.createElement('div');
+          previewBox.className = 'relative w-full aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-slate-100';
+          previewBox.style.backgroundImage =
+            'linear-gradient(45deg, #f1f5f9 25%, transparent 25%), linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f1f5f9 75%), linear-gradient(-45deg, transparent 75%, #f1f5f9 75%)';
+          previewBox.style.backgroundSize = '16px 16px';
+          previewBox.style.backgroundPosition = '0 0, 0 8px, 8px -8px, -8px 0';
+
+          frame.slots.forEach((slot) => {
+            const hint = document.createElement('div');
+            hint.className = 'absolute flex items-center justify-center text-xs font-black text-white/95 bg-gradient-to-br from-pink-400/75 to-indigo-400/75';
+            hint.style.left = `${slot.x * 100}%`;
+            hint.style.top = `${slot.y * 100}%`;
+            hint.style.width = `${slot.w * 100}%`;
+            hint.style.height = `${slot.h * 100}%`;
+            hint.textContent = `${slot.photoSlot + 1}`;
+            previewBox.appendChild(hint);
+          });
+
+          const img = document.createElement('img');
+          img.src = frame.previewDataUrl;
+          img.alt = frame.name;
+          img.className = 'relative z-10 w-full h-full object-fill';
+          previewBox.appendChild(img);
+
+          const badge = document.createElement('span');
+          badge.className = 'absolute top-2 left-2 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-purple-700 shadow-xs';
+          badge.textContent = frame.isFallback ? `${frame.badge} · 샘플` : (frame.badge || `프레임 ${idx + 1}`);
+          previewBox.appendChild(badge);
+
+          const infoAndAction = document.createElement('div');
+          infoAndAction.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(frame.name)}</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 shrink-0">${frame.category === '4x1' ? '4×1 ×2' : '2×2'}</span>
+            </div>
+            <button type="button" class="w-full py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition active:scale-95 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white shadow-md">
+              이 프레임으로 8컷 촬영 →
+            </button>
+          `;
+
+          card.addEventListener('click', () => {
+            state.selectedFrameId = frame.id;
+            renderFrameGrid();
+            goToStep(2);
+          });
+
+          card.appendChild(previewBox);
+          card.appendChild(infoAndAction);
+          dom.frameGrid.appendChild(card);
+        });
+      }
+
+      dom.customFrameInput.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const targetCategory = state.activeFrameTab;
+        const targetSlots = targetCategory === '4x1' ? TWIN_4X1_SLOTS : GRID_2X2_SLOTS;
+
+        let addedCount = 0;
+        for (const file of files) {
+          try {
+            const dataUrl = await readFileAsDataUrl(file);
+            const img = await loadImageFromSrc(dataUrl);
+            const cleanName = file.name.replace(/\.[^/.]+$/, '');
+            const id = `custom-frame-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+            state.frames.unshift({
+              id,
+              name: cleanName || `${targetCategory} 커스텀 프레임`,
+              badge: '직접추가',
+              category: targetCategory,
+              src: dataUrl,
+              imgElement: img,
+              previewDataUrl: dataUrl,
+              slots: targetSlots.map((s) => ({ ...s })),
+              isFallback: false,
+            });
+            state.selectedFrameId = id;
+            addedCount++;
+          } catch {
+            showToast(`"${file.name}" 이미지를 불러오지 못했어요.`, 'error');
+          }
+        }
+
+        e.target.value = '';
+        if (addedCount > 0) {
+          renderFrameGrid();
+          showToast(`${targetCategory === '4x1' ? '4×1 쌍둥이' : '2×2'} 탭에 프레임 ${addedCount}개가 추가되었어요!`, 'success');
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // STEP 2: 8-CUT BURST CAMERA (10s INTERVAL)
+      // -----------------------------------------------------------------------
+      async function startCameraStream() {
+        stopCameraStream();
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showCameraFallback('이 브라우저는 카메라 API를 지원하지 않아요.');
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: state.facingMode,
+              width: { ideal: 1920 },
+              height: { ideal: 1080 },
+            },
+            audio: false,
+          });
+          state.stream = stream;
+          dom.video.srcObject = stream;
+          dom.cameraFallbackBox.classList.add('hidden');
+          dom.cameraFallbackBox.classList.remove('flex');
+          dom.cameraStatusBadge.textContent = 'LIVE READY';
+          dom.cameraStatusBadge.className = 'px-3 py-1.5 rounded-full bg-emerald-500 text-white font-bold text-xs';
+          applyMirrorStyle();
+        } catch {
+          showCameraFallback('카메라 연결에 실패했거나 권한이 거부되었어요.');
+        }
+      }
+
+      function stopCameraStream() {
+        if (state.stream) {
+          state.stream.getTracks().forEach((track) => track.stop());
+          state.stream = null;
+        }
+        dom.video.srcObject = null;
+      }
+
+      function showCameraFallback(reasonText) {
+        dom.cameraFallbackBox.classList.remove('hidden');
+        dom.cameraFallbackBox.classList.add('flex');
+        dom.cameraStatusBadge.textContent = 'FALLBACK MODE';
+        dom.cameraStatusBadge.className = 'px-3 py-1.5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs';
+        if (reasonText) {
+          showToast(reasonText, 'warn');
+        }
+      }
+
+      function applyMirrorStyle() {
+        dom.video.style.transform = state.isMirrored ? 'scaleX(-1)' : 'scaleX(1)';
+        dom.mirrorStatusLabel.textContent = state.isMirrored ? 'ON' : 'OFF';
+      }
+
+      dom.mirrorToggleBtn.addEventListener('click', () => {
+        state.isMirrored = !state.isMirrored;
+        applyMirrorStyle();
+        showToast(state.isMirrored ? '좌우반전(거울 모드)이 켜졌어요.' : '좌우반전이 꺼졌어요.', 'info');
+      });
+
+      dom.switchCameraBtn.addEventListener('click', async () => {
+        if (state.isCapturingBurst) {
+          showToast('촬영 중에는 카메라를 전환할 수 없어요.', 'warn');
+          return;
+        }
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        await startCameraStream();
+      });
+
+      dom.retryCameraBtn.addEventListener('click', () => startCameraStream());
+
+      function generateSample8Photos() {
+        const palettes = [
+          ['#ff9ecd', '#fef08a'],
+          ['#a5b4fc', '#f9a8d4'],
+          ['#6ee7b7', '#93c5fd'],
+          ['#fde68a', '#fca5a5'],
+          ['#c4b5fd', '#fbcfe8'],
+          ['#7dd3fc', '#ddd6fe'],
+          ['#fda4af', '#fed7aa'],
+          ['#86efac', '#fde047'],
+        ];
+        const poses = ['V 포즈! ✌️', '하트 뿅뿅 💖', '활짝 웃기 😄', '볼 하트 🥰', '신난다 🎉', '꾸러기 표정 😜', '다 같이 찰칵 📸', '축제 최고 🙌'];
+
+        photoImageCache.clear();
+        state.capturedPhotos = [];
+
+        for (let i = 0; i < CONFIG.TOTAL_SHOTS; i++) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 800;
+          canvas.height = 600;
+          const ctx = canvas.getContext('2d');
+
+          const [c1, c2] = palettes[i % palettes.length];
+          const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          g.addColorStop(0, c1);
+          g.addColorStop(1, c2);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.beginPath();
+          ctx.arc(160 + (i * 45) % 450, 140 + (i * 35) % 260, 95, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#1e1b4b';
+          ctx.font = 'bold 48px "Jua", "Noto Sans KR", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`CUT #${i + 1}`, canvas.width / 2, 240);
+
+          ctx.font = 'bold 38px "Noto Sans KR", sans-serif';
+          ctx.fillText(poses[i % poses.length], canvas.width / 2, 315);
+
+          ctx.font = '22px "Noto Sans KR", sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('FESTIVAL 8-CUT SAMPLE', canvas.width / 2, 375);
+
+          state.capturedPhotos.push(canvas.toDataURL('image/jpeg', 0.9));
+        }
+
+        renderCaptured8Grid();
+        showToast('테스트용 8컷 사진이 생성되었어요!', 'success');
+      }
+
+      dom.generateSamplePhotosBtn.addEventListener('click', () => generateSample8Photos());
+
+      dom.fallbackPhotoUpload.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []).slice(0, CONFIG.TOTAL_SHOTS);
+        if (!files.length) return;
+        photoImageCache.clear();
+        state.capturedPhotos = [];
+        for (const f of files) {
+          try {
+            const url = await readFileAsDataUrl(f);
+            state.capturedPhotos.push(url);
+          } catch {
+            // skip
+          }
+        }
+        e.target.value = '';
+        renderCaptured8Grid();
+        showToast(`${state.capturedPhotos.length}장의 사진을 불러왔어요!`, 'success');
+      });
+
+      function snapVideoFrame() {
+        if (!state.stream || dom.video.readyState < 2) {
+          const c = document.createElement('canvas');
+          c.width = 800;
+          c.height = 600;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#fce7f3';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#831843';
+          ctx.font = 'bold 40px "Noto Sans KR", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`SHOT ${state.capturedPhotos.length + 1}`, c.width / 2, c.height / 2);
+          return c.toDataURL('image/jpeg', 0.9);
+        }
+
+        const vw = dom.video.videoWidth || 1280;
+        const vh = dom.video.videoHeight || 720;
+        const canvas = document.createElement('canvas');
+        canvas.width = vw;
+        canvas.height = vh;
+        const ctx = canvas.getContext('2d');
+
+        if (state.isMirrored) {
+          ctx.translate(vw, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(dom.video, 0, 0, vw, vh);
+        return canvas.toDataURL('image/png');
+      }
+
+      function triggerFlashEffect() {
+        dom.flashOverlay.classList.remove('hidden', 'camera-flash');
+        void dom.flashOverlay.offsetWidth;
+        dom.flashOverlay.classList.add('camera-flash');
+        setTimeout(() => {
+          dom.flashOverlay.classList.add('hidden');
+        }, 360);
+      }
+
+      function startBurstCapture() {
+        if (state.isCapturingBurst) {
+          stopBurstCapture(true);
+          return;
+        }
+
+        if (!state.stream) {
+          showToast('카메라가 연결되지 않아 테스트용 8컷을 생성할게요!', 'warn');
+          generateSample8Photos();
+          return;
+        }
+
+        photoImageCache.clear();
+        state.capturedPhotos = [];
+        renderCaptured8Grid();
+
+        state.isCapturingBurst = true;
+        dom.startBurstLabel.textContent = '촬영 중지 (취소)';
+        dom.cameraStatusBadge.textContent = 'SHOOTING 8 CUTS (10s)';
+        dom.cameraStatusBadge.className = 'px-3 py-1.5 rounded-full bg-rose-600 text-white font-bold text-xs animate-pulse';
+
+        const secondsPerShot = CONFIG.SHOT_INTERVAL_SECONDS; // 10 seconds
+        let currentShotIndex = 0;
+
+        const runSingleCountdown = () => {
+          if (!state.isCapturingBurst || currentShotIndex >= CONFIG.TOTAL_SHOTS) {
+            finishBurstCapture();
+            return;
+          }
+
+          let remaining = secondsPerShot;
+          const groupNum = getTeacherGroupForShot(currentShotIndex) + 1;
+          const frameObj = getSelectedFrame();
+          updateTeacherCameraGuide(currentShotIndex);
+          dom.countdownOverlay.classList.remove('hidden');
+          dom.countdownNumber.textContent = String(remaining);
+          dom.countdownSubtext.textContent = isTeacherFrame(frameObj)
+            ? `${currentShotIndex + 1}번째 컷 · 선생님 ${groupNum}번 포즈!`
+            : `${currentShotIndex + 1}번째 컷 준비 (10초 간격)!`;
+
+          dom.burstIntervalId = setInterval(() => {
+            if (!state.isCapturingBurst) {
+              clearInterval(dom.burstIntervalId);
+              return;
+            }
+            remaining -= 1;
+            if (remaining > 0) {
+              dom.countdownNumber.textContent = String(remaining);
+            } else {
+              clearInterval(dom.burstIntervalId);
+              dom.countdownOverlay.classList.add('hidden');
+        const guideEl = document.getElementById('teacher-camera-guide');
+        if (guideEl) guideEl.classList.add('hidden');
+
+              playShutterSound();
+              triggerFlashEffect();
+              const photoDataUrl = snapVideoFrame();
+              state.capturedPhotos.push(photoDataUrl);
+              currentShotIndex += 1;
+              renderCaptured8Grid();
+
+              if (currentShotIndex < CONFIG.TOTAL_SHOTS) {
+                dom.burstTimerId = setTimeout(runSingleCountdown, 400);
+              } else {
+                finishBurstCapture();
+              }
+            }
+          }, 1000);
+        };
+
+        runSingleCountdown();
+      }
+
+      function stopBurstCapture(showMsg = true) {
+        state.isCapturingBurst = false;
+        if (dom.burstTimerId) clearTimeout(dom.burstTimerId);
+        if (dom.burstIntervalId) clearInterval(dom.burstIntervalId);
+        dom.countdownOverlay.classList.add('hidden');
+        dom.startBurstLabel.textContent = '8컷 연속 촬영 시작!';
+        dom.cameraStatusBadge.textContent = state.stream ? 'LIVE READY' : 'FALLBACK MODE';
+        dom.cameraStatusBadge.className = state.stream
+          ? 'px-3 py-1.5 rounded-full bg-emerald-500 text-white font-bold text-xs'
+          : 'px-3 py-1.5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs';
+        if (showMsg) {
+          showToast('촬영이 중지되었어요.', 'info');
+        }
+      }
+
+      function finishBurstCapture() {
+        stopBurstCapture(false);
+        showToast('8컷 촬영 완료! 이제 마음에 드는 4장을 골라보세요 🎉', 'success');
+        setTimeout(() => {
+          if (state.currentStep === 2 && state.capturedPhotos.length >= 4) {
+            autoFillFirstFourSlots();
+            goToStep(3);
+          }
+        }, 650);
+      }
+
+      dom.startBurstBtn.addEventListener('click', () => startBurstCapture());
+
+      dom.retakeAllBtn.addEventListener('click', () => {
+        stopBurstCapture(false);
+        photoImageCache.clear();
+        state.capturedPhotos = [];
+        resetSlotAssignments();
+        renderCaptured8Grid();
+        showToast('사진을 모두 지웠어요. 다시 찍어보세요!', 'info');
+      });
+
+      function renderCaptured8Grid() {
+        const count = state.capturedPhotos.length;
+        dom.capturedCountText.textContent = String(count);
+        dom.stripProgressLabel.textContent = `${count}/${CONFIG.TOTAL_SHOTS}`;
+        dom.goStep3Btn.disabled = count === 0;
+
+        dom.captured8Grid.innerHTML = '';
+        for (let i = 0; i < CONFIG.TOTAL_SHOTS; i++) {
+          const item = document.createElement('div');
+          item.className = 'relative aspect-[4/3] rounded-2xl overflow-hidden border border-purple-200/80 bg-white flex items-center justify-center';
+
+          if (state.capturedPhotos[i]) {
+            const img = document.createElement('img');
+            img.src = state.capturedPhotos[i];
+            img.alt = `${i + 1}번째 컷`;
+            img.className = 'w-full h-full object-cover';
+            item.appendChild(img);
+
+            const tag = document.createElement('span');
+            tag.className = 'absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-extrabold';
+            tag.textContent = `#${i + 1}`;
+            item.appendChild(tag);
+          } else {
+            item.classList.add('border-dashed', 'bg-white/60');
+            item.innerHTML = `<span class="text-xs font-bold text-slate-400">#${i + 1}</span>`;
+          }
+
+          dom.captured8Grid.appendChild(item);
+        }
+      }
+
+      dom.backToStep1Btn.addEventListener('click', () => goToStep(1));
+      dom.goStep3Btn.addEventListener('click', () => {
+        if (state.capturedPhotos.length > 0 && state.slotAssignments.every((s) => s.photoIndex === null)) {
+          autoFillFirstFourSlots();
+        }
+        goToStep(3);
+      });
+
+      // -----------------------------------------------------------------------
+      // STEP 3: SELECT 4 OF 8 & ARRANGE (WITH TWIN 4x1 MIRRORING)
+      // -----------------------------------------------------------------------
+      function resetSlotAssignments() {
+        state.slotAssignments = [
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+          { photoIndex: null, panX: 0, panY: 0, scale: 1 },
+        ];
+        state.activeSlotIndex = 0;
+      }
+
+      function autoFillFirstFourSlots() {
+        for (let i = 0; i < CONFIG.SELECT_COUNT; i++) {
+          if (state.capturedPhotos[i] !== undefined) {
+            state.slotAssignments[i].photoIndex = i;
+          }
+        }
+      }
+
+      function getAssignedSlotNumberForPhoto(photoIdx) {
+        const foundIdx = state.slotAssignments.findIndex((s) => s.photoIndex === photoIdx);
+        return foundIdx >= 0 ? foundIdx + 1 : null;
+      }
+
+      function handleSelectPhotoFromGallery(photoIdx) {
+        const existingSlotIdx = state.slotAssignments.findIndex((s) => s.photoIndex === photoIdx);
+        if (existingSlotIdx >= 0) {
+          state.slotAssignments[existingSlotIdx].photoIndex = null;
+          state.slotAssignments[existingSlotIdx].panX = 0;
+          state.slotAssignments[existingSlotIdx].panY = 0;
+          state.slotAssignments[existingSlotIdx].scale = 1;
+          state.activeSlotIndex = existingSlotIdx;
+          renderStep3Gallery();
+          renderStep3FrameStage();
+          syncSlotTransformControls();
+          return;
+        }
+
+        const activeFrame = getSelectedFrame();
+        let targetSlot = state.activeSlotIndex;
+        if (isTeacherFrame(activeFrame)) {
+          const recommendedSlot = getTeacherGroupForShot(photoIdx);
+          if (targetSlot !== recommendedSlot) {
+            showToast(`${photoIdx + 1}번 컷은 ${recommendedSlot + 1}번 칸(선생님 ${recommendedSlot + 1}번 포즈)에 맞춰 배치했어요!`, 'info');
+            targetSlot = recommendedSlot;
+            state.activeSlotIndex = recommendedSlot;
+          }
+        } else if (state.slotAssignments[targetSlot].photoIndex !== null) {
+          const emptyIdx = state.slotAssignments.findIndex((s) => s.photoIndex === null);
+          if (emptyIdx >= 0) {
+            targetSlot = emptyIdx;
+          }
+        }
+
+        state.slotAssignments[targetSlot].photoIndex = photoIdx;
+        state.slotAssignments[targetSlot].panX = 0;
+        state.slotAssignments[targetSlot].panY = 0;
+        state.slotAssignments[targetSlot].scale = 1;
+
+        const nextEmpty = state.slotAssignments.findIndex((s) => s.photoIndex === null);
+        state.activeSlotIndex = nextEmpty >= 0 ? nextEmpty : (targetSlot + 1) % CONFIG.SELECT_COUNT;
+
+        renderStep3Gallery();
+        renderStep3FrameStage();
+        syncSlotTransformControls();
+      }
+
+      function renderStep3Gallery() {
+        dom.step38Gallery.innerHTML = '';
+
+        state.capturedPhotos.forEach((dataUrl, idx) => {
+          const assignedSlotNum = getAssignedSlotNumberForPhoto(idx);
+          const isPicked = assignedSlotNum !== null;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `group relative aspect-[4/3] rounded-2xl overflow-hidden border-2 transition active:scale-95 ${
+            isPicked
+              ? 'border-pink-500 ring-2 ring-pink-300 shadow-md'
+              : 'border-white hover:border-purple-300 shadow-xs'
+          }`;
+
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          img.alt = `찍힌 사진 ${idx + 1}`;
+          img.className = `w-full h-full object-cover transition ${isPicked ? 'brightness-95' : 'group-hover:scale-105'}`;
+          card.appendChild(img);
+
+          const activeFrame = getSelectedFrame();
+          if (isTeacherFrame(activeFrame)) {
+            const guideImg = document.createElement('img');
+            guideImg.src = getTeacherOverlaySrc(activeFrame, idx);
+            guideImg.alt = `선생님 포즈 ${getTeacherGroupForShot(idx) + 1}`;
+            guideImg.className = 'absolute inset-0 w-full h-full object-contain pointer-events-none opacity-80';
+            guideImg.onerror = () => guideImg.remove();
+            card.appendChild(guideImg);
+
+            const expectedSlot = getTeacherGroupForShot(idx);
+            const isMatchingActiveSlot = state.activeSlotIndex === expectedSlot;
+            const grpBadge = document.createElement('span');
+            grpBadge.className = `absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-black ${
+              isMatchingActiveSlot ? 'bg-emerald-600 text-white' : 'bg-amber-400/95 text-slate-950'
+            }`;
+            grpBadge.textContent = `${expectedSlot + 1}번칸 추천`;
+            card.appendChild(grpBadge);
+          }
+
+          const shotNumBadge = document.createElement('span');
+          shotNumBadge.className = 'absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-slate-900/70 text-white text-[10px] font-bold';
+          shotNumBadge.textContent = `${idx + 1}컷`;
+          card.appendChild(shotNumBadge);
+
+          if (isPicked) {
+            const slotBadge = document.createElement('span');
+            slotBadge.className = 'absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-pink-500 text-white text-[11px] font-black shadow-sm';
+            slotBadge.textContent = `${assignedSlotNum}번 칸`;
+            card.appendChild(slotBadge);
+          }
+
+          card.addEventListener('click', () => handleSelectPhotoFromGallery(idx));
+          dom.step38Gallery.appendChild(card);
+        });
+      }
+
+      function renderStep3FrameStage() {
+        const frame = getSelectedFrame();
+        if (!frame) return;
+
+        dom.step3FrameOverlay.src = frame.previewDataUrl;
+        dom.step3SlotsLayer.innerHTML = '';
+        dom.step3SlotPills.innerHTML = '';
+
+        frame.slots.forEach((slot) => {
+          const logicalIdx = slot.photoSlot; // 0..3 (both strips in 4x1 share 0..3)
+          const assign = state.slotAssignments[logicalIdx];
+          const isActive = state.activeSlotIndex === logicalIdx;
+          const photoDataUrl = assign.photoIndex !== null ? state.capturedPhotos[assign.photoIndex] : null;
+
+          const slotEl = document.createElement('div');
+          slotEl.className = `absolute overflow-hidden cursor-grab active:cursor-grabbing transition-shadow ${
+            isActive ? 'ring-3 ring-pink-500 z-[5]' : 'ring-1 ring-white/70 z-[2]'
+          }`;
+          slotEl.style.left = `${slot.x * 100}%`;
+          slotEl.style.top = `${slot.y * 100}%`;
+          slotEl.style.width = `${slot.w * 100}%`;
+          slotEl.style.height = `${slot.h * 100}%`;
+
+          if (photoDataUrl) {
+            const img = document.createElement('img');
+            img.src = photoDataUrl;
+            img.draggable = false;
+            img.className = 'w-full h-full object-cover pointer-events-none select-none';
+            img.style.transform = `translate(${assign.panX * 100}%, ${assign.panY * 100}%) scale(${assign.scale})`;
+            slotEl.appendChild(img);
+          } else {
+            slotEl.classList.add('bg-purple-100/80', 'flex', 'items-center', 'justify-center');
+            slotEl.innerHTML = `<span class="text-xs font-black text-purple-600">${logicalIdx + 1}번</span>`;
+          }
+
+          const cornerTag = document.createElement('span');
+          cornerTag.className = `absolute top-1 left-1 px-1.5 py-0.5 rounded-md text-[10px] font-black pointer-events-none ${
+            isActive ? 'bg-pink-500 text-white' : 'bg-slate-900/60 text-white'
+          }`;
+          cornerTag.textContent = String(logicalIdx + 1);
+          slotEl.appendChild(cornerTag);
+
+          let dragging = false;
+          let startX = 0;
+          let startY = 0;
+          let origPanX = 0;
+          let origPanY = 0;
+
+          slotEl.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            state.activeSlotIndex = logicalIdx;
+            syncSlotTransformControls();
+            renderStep3FrameStage();
+
+            if (!photoDataUrl) return;
+            dragging = true;
+            slotEl.setPointerCapture(e.pointerId);
+            startX = e.clientX;
+            startY = e.clientY;
+            origPanX = assign.panX;
+            origPanY = assign.panY;
+          });
+
+          slotEl.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const rect = slotEl.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            const dx = (e.clientX - startX) / rect.width;
+            const dy = (e.clientY - startY) / rect.height;
+            const maxPan = Math.max(0.15, (assign.scale - 1) * 0.5 + 0.15);
+            assign.panX = clamp(origPanX + dx, -maxPan, maxPan);
+            assign.panY = clamp(origPanY + dy, -maxPan, maxPan);
+            renderStep3FrameStage();
+          });
+
+          const endDrag = () => {
+            dragging = false;
+          };
+          slotEl.addEventListener('pointerup', endDrag);
+          slotEl.addEventListener('pointercancel', endDrag);
+
+          dom.step3SlotsLayer.appendChild(slotEl);
+        });
+
+        // 4 logical slot pills (1..4)
+        for (let i = 0; i < CONFIG.SELECT_COUNT; i++) {
+          const assign = state.slotAssignments[i];
+          const isActive = state.activeSlotIndex === i;
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `py-2 px-1 rounded-xl text-xs font-extrabold border transition ${
+            isActive
+              ? 'bg-pink-500 text-white border-pink-500 shadow-xs'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50'
+          }`;
+          pill.textContent = `${i + 1}번 ${assign.photoIndex !== null ? `(${assign.photoIndex + 1}컷)` : '(비어있음)'}`;
+          pill.addEventListener('click', () => {
+            state.activeSlotIndex = i;
+            renderStep3FrameStage();
+            syncSlotTransformControls();
+          });
+          dom.step3SlotPills.appendChild(pill);
+        }
+      }
+
+      function syncSlotTransformControls() {
+        const assign = state.slotAssignments[state.activeSlotIndex];
+        dom.activeSlotLabel.textContent = `${state.activeSlotIndex + 1}번 칸`;
+        dom.slotZoomSlider.value = String(assign.scale);
+        dom.slotZoomVal.textContent = `${assign.scale.toFixed(2)}x`;
+      }
+
+      dom.slotZoomSlider.addEventListener('input', () => {
+        const assign = state.slotAssignments[state.activeSlotIndex];
+        assign.scale = Number(dom.slotZoomSlider.value);
+        dom.slotZoomVal.textContent = `${assign.scale.toFixed(2)}x`;
+        renderStep3FrameStage();
+      });
+
+      dom.resetSlotTransformBtn.addEventListener('click', () => {
+        const assign = state.slotAssignments[state.activeSlotIndex];
+        assign.panX = 0;
+        assign.panY = 0;
+        assign.scale = 1;
+        syncSlotTransformControls();
+        renderStep3FrameStage();
+      });
+
+      dom.clearActiveSlotBtn.addEventListener('click', () => {
+        const assign = state.slotAssignments[state.activeSlotIndex];
+        assign.photoIndex = null;
+        assign.panX = 0;
+        assign.panY = 0;
+        assign.scale = 1;
+        syncSlotTransformControls();
+        renderStep3Gallery();
+        renderStep3FrameStage();
+      });
+
+      dom.autoFill4Btn.addEventListener('click', () => {
+        autoFillFirstFourSlots();
+        renderStep3Gallery();
+        renderStep3FrameStage();
+        showToast('앞 4장 사진으로 채웠어요!', 'info');
+      });
+
+      dom.backToStep2Btn.addEventListener('click', () => goToStep(2));
+      dom.goStep4Btn.addEventListener('click', () => {
+        const hasPhoto = state.slotAssignments.some((s) => s.photoIndex !== null);
+        if (!hasPhoto) {
+          showToast('최소 1장 이상의 사진을 칸에 배치해 주세요!', 'warn');
+          return;
+        }
+        goToStep(4);
+      });
+
+      // -----------------------------------------------------------------------
+      // STEP 4: FILTERS, STICKERS WITH CLEAR SELECTION HIGHLIGHT & CANON PRINT
+      // -----------------------------------------------------------------------
+      function initDecorateControls() {
+        dom.filterButtonsGrid.innerHTML = '';
+        CONFIG.FILTERS.forEach((f) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.filterId = f.id;
+          btn.className = 'filter-btn flex items-center gap-2 p-2.5 rounded-2xl border text-left text-xs sm:text-sm font-bold transition active:scale-95';
+          btn.innerHTML = `<span class="text-base">${f.icon}</span><span class="truncate">${f.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.selectedFilterId = f.id;
+            updateFilterButtonsUI();
+            renderFinalCanvas({ includeSelectionGuide: true });
+          });
+          dom.filterButtonsGrid.appendChild(btn);
+        });
+        updateFilterButtonsUI();
+
+        const categories = Object.keys(CONFIG.EMOJI_CATEGORIES);
+        dom.emojiCategoryTabs.innerHTML = '';
+        categories.forEach((cat) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'px-2.5 py-1 rounded-xl text-xs font-bold transition';
+          tab.textContent = cat;
+          tab.addEventListener('click', () => {
+            state.activeEmojiCategory = cat;
+            renderEmojiPalette();
+          });
+          dom.emojiCategoryTabs.appendChild(tab);
+        });
+
+        renderEmojiPalette();
+      }
+
+      function updateFilterButtonsUI() {
+        dom.filterButtonsGrid.querySelectorAll('.filter-btn').forEach((btn) => {
+          const active = btn.dataset.filterId === state.selectedFilterId;
+          btn.className = active
+            ? 'filter-btn flex items-center gap-2 p-2.5 rounded-2xl border-2 border-pink-500 bg-pink-50 text-pink-900 text-left text-xs sm:text-sm font-extrabold shadow-xs transition active:scale-95'
+            : 'filter-btn flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-purple-50 text-slate-700 text-left text-xs sm:text-sm font-bold transition active:scale-95';
+        });
+      }
+
+      function renderEmojiPalette() {
+        const categories = Object.keys(CONFIG.EMOJI_CATEGORIES);
+        Array.from(dom.emojiCategoryTabs.children).forEach((tabBtn, idx) => {
+          const cat = categories[idx];
+          const active = cat === state.activeEmojiCategory;
+          tabBtn.className = active
+            ? 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow-2xs transition'
+            : 'px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-purple-50 transition';
+        });
+
+        const emojis = CONFIG.EMOJI_CATEGORIES[state.activeEmojiCategory] || [];
+        dom.emojiPaletteGrid.innerHTML = '';
+        emojis.forEach((emoji) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'aspect-square rounded-2xl bg-white hover:bg-pink-50 border border-slate-200/80 flex items-center justify-center text-2xl sm:text-3xl transition active:scale-90 shadow-2xs';
+          btn.textContent = emoji;
+          btn.addEventListener('click', () => {
+            addSticker({
+              type: 'emoji',
+              content: emoji,
+              color: '#ffffff',
+            });
+          });
+          dom.emojiPaletteGrid.appendChild(btn);
+        });
+      }
+
+      function addSticker({ type, content, color = '#ffffff' }) {
+        const id = `sticker-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        const jitterX = ((state.stickers.length % 5) - 2) * 0.06;
+        const jitterY = ((state.stickers.length % 4) - 1.5) * 0.06;
+
+        const sticker = {
+          id,
+          type,
+          content,
+          color,
+          x: clamp(0.5 + jitterX, 0.18, 0.82),
+          y: clamp(0.5 + jitterY, 0.18, 0.82),
+          scale: type === 'text' ? 1.05 : 1.15,
+          rotation: 0,
+        };
+
+        state.stickers.push(sticker);
+        state.selectedStickerId = id;
+        renderStickerInspector();
+        renderFinalCanvas({ includeSelectionGuide: true });
+      }
+
+      dom.addTextStickerBtn.addEventListener('click', () => {
+        const text = dom.customTextInput.value.trim();
+        if (!text) {
+          showToast('추가할 글자나 축제 문구를 입력해 주세요!', 'warn');
+          return;
+        }
+        addSticker({
+          type: 'text',
+          content: text,
+          color: dom.customTextColor.value,
+        });
+        dom.customTextInput.value = '';
+      });
+
+      dom.customTextInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          dom.addTextStickerBtn.click();
+        }
+      });
+
+      function getSelectedSticker() {
+        return state.stickers.find((s) => s.id === state.selectedStickerId) || null;
+      }
+
+      function renderStickerInspector() {
+        const sticker = getSelectedSticker();
+        dom.stickerCountBadge.textContent = `스티커 ${state.stickers.length}개`;
+
+        if (!sticker) {
+          dom.selectedStickerPanel.classList.add('hidden');
+          return;
+        }
+
+        dom.selectedStickerPanel.classList.remove('hidden');
+        dom.selectedStickerPreviewChip.textContent = sticker.type === 'emoji'
+          ? `이모지 ${sticker.content}`
+          : `글자 "${sticker.content}"`;
+        dom.stickerScaleSlider.value = String(sticker.scale);
+        dom.stickerScaleLabel.textContent = `${sticker.scale.toFixed(2)}x`;
+        dom.stickerRotateSlider.value = String(sticker.rotation);
+        dom.stickerRotateLabel.textContent = `${sticker.rotation}°`;
+      }
+
+      dom.stickerScaleSlider.addEventListener('input', () => {
+        const sticker = getSelectedSticker();
+        if (!sticker) return;
+        sticker.scale = Number(dom.stickerScaleSlider.value);
+        dom.stickerScaleLabel.textContent = `${sticker.scale.toFixed(2)}x`;
+        renderFinalCanvas({ includeSelectionGuide: true });
+      });
+
+      dom.stickerRotateSlider.addEventListener('input', () => {
+        const sticker = getSelectedSticker();
+        if (!sticker) return;
+        sticker.rotation = Number(dom.stickerRotateSlider.value);
+        dom.stickerRotateLabel.textContent = `${sticker.rotation}°`;
+        renderFinalCanvas({ includeSelectionGuide: true });
+      });
+
+      dom.deleteStickerBtn.addEventListener('click', () => {
+        if (!state.selectedStickerId) return;
+        state.stickers = state.stickers.filter((s) => s.id !== state.selectedStickerId);
+        state.selectedStickerId = state.stickers.length ? state.stickers[state.stickers.length - 1].id : null;
+        renderStickerInspector();
+        renderFinalCanvas({ includeSelectionGuide: true });
+        showToast('선택한 스티커를 삭제했어요.', 'info');
+      });
+
+      // Pointer drag & hit-selection directly on #final-canvas
+      let draggingStickerId = null;
+
+      dom.finalCanvas.addEventListener('pointerdown', (e) => {
+        const rect = dom.finalCanvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const normX = (e.clientX - rect.left) / rect.width;
+        const normY = (e.clientY - rect.top) / rect.height;
+
+        let hitSticker = null;
+        for (let i = state.stickers.length - 1; i >= 0; i--) {
+          const st = state.stickers[i];
+          const hitRadius = st.type === 'text'
+            ? Math.max(0.11, 0.05 * st.content.length * Math.max(0.7, st.scale * 0.45))
+            : 0.11 * Math.max(0.75, Math.min(1.9, st.scale));
+          const dist = Math.hypot(normX - st.x, normY - st.y);
+          if (dist <= hitRadius) {
+            hitSticker = st;
+            break;
+          }
+        }
+
+        if (hitSticker) {
+          state.selectedStickerId = hitSticker.id;
+          draggingStickerId = hitSticker.id;
+          state.stickers = state.stickers.filter((s) => s.id !== hitSticker.id);
+          state.stickers.push(hitSticker);
+          dom.finalCanvas.setPointerCapture(e.pointerId);
+          renderStickerInspector();
+          renderFinalCanvas({ includeSelectionGuide: true });
+        } else {
+          state.selectedStickerId = null;
+          renderStickerInspector();
+          renderFinalCanvas({ includeSelectionGuide: true });
+        }
+      });
+
+      dom.finalCanvas.addEventListener('pointermove', (e) => {
+        if (!draggingStickerId) return;
+        const sticker = state.stickers.find((s) => s.id === draggingStickerId);
+        if (!sticker) return;
+        const rect = dom.finalCanvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        sticker.x = clamp((e.clientX - rect.left) / rect.width, 0.05, 0.95);
+        sticker.y = clamp((e.clientY - rect.top) / rect.height, 0.05, 0.95);
+        renderFinalCanvas({ includeSelectionGuide: true });
+      });
+
+      const stopStickerDrag = () => {
+        draggingStickerId = null;
+      };
+      dom.finalCanvas.addEventListener('pointerup', stopStickerDrag);
+      dom.finalCanvas.addEventListener('pointercancel', stopStickerDrag);
+
+      function drawPhotoInSlot(ctx, img, dx, dy, dw, dh, panX, panY, scale) {
+        const iw = img.naturalWidth || img.width || 800;
+        const ih = img.naturalHeight || img.height || 600;
+        const imgAspect = iw / ih;
+        const slotAspect = dw / dh;
+
+        let baseW = dw;
+        let baseH = dh;
+        if (imgAspect > slotAspect) {
+          baseH = dh;
+          baseW = dh * imgAspect;
+        } else {
+          baseW = dw;
+          baseH = dw / imgAspect;
+        }
+
+        const finalW = baseW * scale;
+        const finalH = baseH * scale;
+        const cx = dx + dw / 2 + panX * dw;
+        const cy = dy + dh / 2 + panY * dh;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(dx, dy, dw, dh);
+        ctx.clip();
+        ctx.drawImage(img, cx - finalW / 2, cy - finalH / 2, finalW, finalH);
+        ctx.restore();
+      }
+
+      async function getCachedPhotoImage(photoIndex) {
+        const dataUrl = state.capturedPhotos[photoIndex];
+        if (!dataUrl) return null;
+        if (photoImageCache.has(photoIndex)) {
+          return photoImageCache.get(photoIndex);
+        }
+        const img = await loadImageFromSrc(dataUrl);
+        photoImageCache.set(photoIndex, img);
+        return img;
+      }
+
+      function drawStickerWithOptionalSelection(ctx, st, targetWidth, baseScaleFactor, showSelectedBorder) {
+        const px = st.x * targetWidth;
+        const py = st.y * CONFIG.EXPORT_HEIGHT;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate((st.rotation * Math.PI) / 180);
+
+        if (st.type === 'emoji') {
+          const fontSize = Math.round(86 * st.scale * baseScaleFactor);
+          ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(st.content, 0, 0);
+
+          if (showSelectedBorder) {
+            const box = fontSize * 0.65;
+            // Outer glow + vibrant selection border
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.14)';
+            roundRectPath(ctx, -box, -box, box * 2, box * 2, 14 * baseScaleFactor);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ff1e8a';
+            ctx.lineWidth = 5 * baseScaleFactor;
+            ctx.setLineDash([12 * baseScaleFactor, 8 * baseScaleFactor]);
+            roundRectPath(ctx, -box, -box, box * 2, box * 2, 14 * baseScaleFactor);
+            ctx.stroke();
+
+            // Corner handles visual indicator
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#ff1e8a';
+            const r = 7 * baseScaleFactor;
+            [[-box, -box], [box, -box], [-box, box], [box, box]].forEach(([hx, hy]) => {
+              ctx.beginPath();
+              ctx.arc(hx, hy, r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+        } else if (st.type === 'text') {
+          const fontSize = Math.round(44 * st.scale * baseScaleFactor);
+          ctx.font = `900 ${fontSize}px "Jua", "Noto Sans KR", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          ctx.lineWidth = Math.max(4, fontSize * 0.14);
+          ctx.strokeStyle = st.color === '#1e1b4b' ? '#ffffff' : 'rgba(15, 23, 42, 0.75)';
+          ctx.lineJoin = 'round';
+          ctx.strokeText(st.content, 0, 0);
+
+          ctx.fillStyle = st.color || '#ffffff';
+          ctx.fillText(st.content, 0, 0);
+
+          if (showSelectedBorder) {
+            const metrics = ctx.measureText(st.content);
+            const w = Math.max(120 * baseScaleFactor, metrics.width + 36 * baseScaleFactor);
+            const h = fontSize * 1.38;
+
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.14)';
+            roundRectPath(ctx, -w / 2, -h / 2, w, h, 14 * baseScaleFactor);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ff1e8a';
+            ctx.lineWidth = 5 * baseScaleFactor;
+            ctx.setLineDash([12 * baseScaleFactor, 8 * baseScaleFactor]);
+            roundRectPath(ctx, -w / 2, -h / 2, w, h, 14 * baseScaleFactor);
+            ctx.stroke();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      async function renderFinalCanvas({ includeSelectionGuide = true, targetWidth = CONFIG.EXPORT_WIDTH, targetHeight = CONFIG.EXPORT_HEIGHT } = {}) {
+        const frame = getSelectedFrame();
+        if (!frame) return '';
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+        const filterObj = CONFIG.FILTERS.find((f) => f.id === state.selectedFilterId) || CONFIG.FILTERS[0];
+
+        // Safe zone padding to prevent CP1300 borderless overscan cropping
+        const padX = 0.04;
+        const padY = 0.04;
+        const innerX = targetWidth * padX;
+        const innerY = targetHeight * padY;
+        const innerW = targetWidth * (1 - padX * 2);
+        const innerH = targetHeight * (1 - padY * 2);
+
+        // 1. Draw photos into every slot of selected frame (in 4x1 twin mode, both strips use photoSlot 0..3)
+        for (let i = 0; i < frame.slots.length; i++) {
+          const slot = frame.slots[i];
+          const assign = state.slotAssignments[slot.photoSlot];
+          const dx = innerX + slot.x * innerW;
+          const dy = innerY + slot.y * innerH;
+          const dw = slot.w * innerW;
+          const dh = slot.h * innerH;
+
+          if (assign && assign.photoIndex !== null) {
+            try {
+              const img = await getCachedPhotoImage(assign.photoIndex);
+              if (img) {
+                ctx.save();
+                ctx.filter = filterObj.css || 'none';
+                drawPhotoInSlot(ctx, img, dx, dy, dw, dh, assign.panX, assign.panY, assign.scale);
+                ctx.restore();
+              }
+            } catch {
+              // ignore
+            }
+          } else {
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(dx, dy, dw, dh);
+          }
+        }
+
+        // 2. Draw frame overlay on top inside safe zone
+        if (frame.imgElement) {
+          ctx.drawImage(frame.imgElement, innerX, innerY, innerW, innerH);
+        }
+
+        // 3. Draw stickers inside safe zone
+        const baseScaleFactor = innerW / 1200;
+        state.stickers.forEach((st) => {
+          const isSelected = includeSelectionGuide && st.id === state.selectedStickerId;
+          const px = innerX + st.x * innerW;
+          const py = innerY + st.y * innerH;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate((st.rotation * Math.PI) / 180);
+          if (st.type === 'emoji') {
+            const fontSize = Math.round(86 * st.scale * baseScaleFactor);
+            ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(st.content, 0, 0);
+            if (isSelected) {
+              const box = fontSize * 0.65;
+              ctx.strokeStyle = '#ff1e8a';
+              ctx.lineWidth = 5 * baseScaleFactor;
+              ctx.strokeRect(-box, -box, box * 2, box * 2);
+            }
+          } else if (st.type === 'text') {
+            const fontSize = Math.round(44 * st.scale * baseScaleFactor);
+            ctx.font = `900 ${fontSize}px "Jua", "Noto Sans KR", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = Math.max(4, fontSize * 0.14);
+            ctx.strokeStyle = st.color === '#1e1b4b' ? '#ffffff' : 'rgba(15, 23, 42, 0.75)';
+            ctx.strokeText(st.content, 0, 0);
+            ctx.fillStyle = st.color || '#ffffff';
+            ctx.fillText(st.content, 0, 0);
+            if (isSelected) {
+              const metrics = ctx.measureText(st.content);
+              const w = Math.max(120 * baseScaleFactor, metrics.width + 36 * baseScaleFactor);
+              const h = fontSize * 1.38;
+              ctx.strokeStyle = '#ff1e8a';
+              ctx.lineWidth = 5 * baseScaleFactor;
+              ctx.strokeRect(-w / 2, -h / 2, w, h);
+            }
+          }
+          ctx.restore();
+        });
+
+        // Mirror into visible preview canvas
+        const previewCtx = dom.finalCanvas.getContext('2d');
+        dom.finalCanvas.width = targetWidth;
+        dom.finalCanvas.height = targetHeight;
+        previewCtx.clearRect(0, 0, targetWidth, targetHeight);
+        previewCtx.drawImage(canvas, 0, 0);
+
+        // For export/print, render once without selection guide if requested
+        if (includeSelectionGuide) {
+          const cleanUrl = await renderFinalCanvas({
+            includeSelectionGuide: false,
+            targetWidth,
+            targetHeight,
+          });
+          state.lastExportDataUrl = cleanUrl;
+          return cleanUrl;
+        }
+        const cleanUrl = canvas.toDataURL('image/png');
+        state.lastExportDataUrl = cleanUrl;
+        return cleanUrl;
+      }
+
+      dom.downloadPhotoBtn.addEventListener('click', async () => {
+        const cleanUrl = await renderFinalCanvas({ includeSelectionGuide: false });
+        if (!cleanUrl) return;
+        const frame = getSelectedFrame();
+        const link = document.createElement('a');
+        link.href = cleanUrl;
+        link.download = `인생4컷_${frame ? frame.category : '2x2'}_${Date.now()}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('선택 테두리가 없는 깔끔한 인화용 이미지를 저장했어요!', 'success');
+      });
+
+      dom.printCanonBtn.addEventListener('click', async () => {
+        showToast('캐논 CP1300 인쇄용 이미지를 준비 중이에요...', 'info');
+        const cleanDataUrl = await renderFinalCanvas({ includeSelectionGuide: true });
+        if (!cleanDataUrl) return;
+
+        dom.printTargetImg.src = cleanDataUrl;
+        dom.printTargetImg.onload = () => {
+          setTimeout(() => {
+            window.print();
+          }, 180);
+        };
+      });
+
+      dom.backToStep3Btn.addEventListener('click', () => goToStep(3));
+
+      // -----------------------------------------------------------------------
+      // RESET SESSION
+      // -----------------------------------------------------------------------
+      dom.resetAllBtn.addEventListener('click', async () => {
+        const ok = await showModal({
+          icon: '🔄',
+          title: '처음부터 다시 시작할까요?',
+          message: '촬영한 8컷 사진과 꾸민 스티커가 초기화되고 프레임 선택 화면으로 돌아갑니다.',
+          confirmText: '초기화하기',
+          cancelText: '계속하기',
+          showCancel: true,
+        });
+        if (!ok) return;
+
+        stopBurstCapture(false);
+        stopCameraStream();
+        photoImageCache.clear();
+        state.capturedPhotos = [];
+        resetSlotAssignments();
+        state.selectedFilterId = 'none';
+        state.stickers = [];
+        state.selectedStickerId = null;
+        updateFilterButtonsUI();
+        renderStickerInspector();
+        goToStep(1);
+        showToast('새롭게 시작할 준비가 되었어요!', 'success');
+      });
+
+      // -----------------------------------------------------------------------
+      // UTILITIES & BOOTSTRAP
+      // -----------------------------------------------------------------------
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', async () => {
+        initDecorateControls();
+        updateStepperUI();
+        await initFrames();
+      });
+    })();
+  </script>
+</body>
+</html>
