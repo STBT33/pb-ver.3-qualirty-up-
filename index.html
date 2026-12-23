@@ -745,7 +745,7 @@
         slotCm(0.75, 6.85, 4.05, 5.40, 2),
         slotCm(5.20, 6.85, 4.05, 5.40, 3),
       ];
-      const HEART_2X2_SLOTS = [
+      const DIAG_2X2_SLOTS = [
         slotCm(0.75, 1.20, 4.05, 5.40, 0),
         slotCm(5.20, 2.65, 4.05, 5.40, 1),
         slotCm(0.75, 6.75, 4.05, 5.40, 2),
@@ -805,11 +805,11 @@
           },    
           {
             id: 'frame-2x2-heart',
-            name: 'heart 2×2',
-            badge: '2×2 대각선',
+            name: 'HEART',
+            badge: 'HEART',
             category: '2x2',
-            src: 'frames/2x2_heart.png',
-            slots: HEART_2X2_SLOTS.map(slot => ({ ...slot })),
+            src: 'frames/heart.png',
+            slots: DIAG_2X2_SLOTS.map(slot => ({ ...slot })),
             fallbackTheme: {
               bgStart: '#fdf2f8',
               bgEnd: '#ede9fe',
