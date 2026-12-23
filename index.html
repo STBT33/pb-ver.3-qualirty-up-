@@ -92,7 +92,7 @@
     @media print {
       @page {
         margin: 0;
-        size: 4in 6in portrait;
+        size: auto;
       }
 
       html, body {
@@ -109,14 +109,13 @@
       }
 
       #print-only-container {
-        display: block !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
@@ -131,14 +130,11 @@
 
       #print-only-container img {
         display: block !important;
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        max-width: none !important;
-        max-height: none !important;
-        object-fit: fill !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        object-fit: contain !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         transform: none !important;
@@ -782,7 +778,7 @@
               title: '2×2 GRID',
               footer: 'CANON CP1300'
             }
-          },
+          },    
           {
             id: 'frame-2x2-heart',
             name: 'heart 2×2',
@@ -929,6 +925,7 @@
           '표정·동물': ['😊', '😂', '🥰', '😍', '😜', '🤗', '🐱', '🐶', '🐰', '🐻', '🦊', '🐸', '🐧', '🐥', '🐨', '🐯'],
         }
       };
+
 
       // Teacher collab frame identifier (put this keyword in frame.id or frame.name)
       const TEACHER_FRAME_KEYWORD = 'TEACHER';
@@ -1960,6 +1957,8 @@
           img.className = `w-full h-full object-cover transition ${isPicked ? 'brightness-95' : 'group-hover:scale-105'}`;
           card.appendChild(img);
 
+
+
           const shotNumBadge = document.createElement('span');
           shotNumBadge.className = 'absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-slate-900/70 text-white text-[10px] font-bold';
           shotNumBadge.textContent = `${idx + 1}컷`;
@@ -2018,6 +2017,22 @@
           } else {
             slotEl.classList.add('bg-purple-100/80', 'flex', 'items-center', 'justify-center');
             slotEl.innerHTML = `<span class="text-xs font-black text-purple-600">${logicalIdx + 1}번</span>`;
+          }
+
+          if (isTeacherFrame(frame)) {
+            const overlayList = (Array.isArray(frame.teacherOverlays) && frame.teacherOverlays.length)
+              ? frame.teacherOverlays
+              : TEACHER_POSE_GUIDES;
+            const overlaySrc = overlayList[logicalIdx % overlayList.length];
+            if (overlaySrc) {
+              const guideImg = document.createElement('img');
+              guideImg.src = overlaySrc;
+              guideImg.alt = `선생님 ${logicalIdx + 1}번 포즈 가이드`;
+              guideImg.draggable = false;
+              guideImg.className = 'absolute inset-0 w-full h-full object-contain pointer-events-none select-none z-[15] opacity-90';
+              guideImg.onerror = () => guideImg.remove();
+              slotEl.appendChild(guideImg);
+            }
           }
 
           const cornerTag = document.createElement('span');
@@ -2440,6 +2455,78 @@
         const img = await loadImageFromSrc(dataUrl);
         photoImageCache.set(photoIndex, img);
         return img;
+      }
+
+      function drawStickerWithOptionalSelection(ctx, st, targetWidth, baseScaleFactor, showSelectedBorder) {
+        const px = st.x * targetWidth;
+        const py = st.y * CONFIG.EXPORT_HEIGHT;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate((st.rotation * Math.PI) / 180);
+
+        if (st.type === 'emoji') {
+          const fontSize = Math.round(86 * st.scale * baseScaleFactor);
+          ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(st.content, 0, 0);
+
+          if (showSelectedBorder) {
+            const box = fontSize * 0.65;
+            // Outer glow + vibrant selection border
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.14)';
+            roundRectPath(ctx, -box, -box, box * 2, box * 2, 14 * baseScaleFactor);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ff1e8a';
+            ctx.lineWidth = 5 * baseScaleFactor;
+            ctx.setLineDash([12 * baseScaleFactor, 8 * baseScaleFactor]);
+            roundRectPath(ctx, -box, -box, box * 2, box * 2, 14 * baseScaleFactor);
+            ctx.stroke();
+
+            // Corner handles visual indicator
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#ff1e8a';
+            const r = 7 * baseScaleFactor;
+            [[-box, -box], [box, -box], [-box, box], [box, box]].forEach(([hx, hy]) => {
+              ctx.beginPath();
+              ctx.arc(hx, hy, r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+        } else if (st.type === 'text') {
+          const fontSize = Math.round(44 * st.scale * baseScaleFactor);
+          ctx.font = `900 ${fontSize}px "Jua", "Noto Sans KR", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          ctx.lineWidth = Math.max(4, fontSize * 0.14);
+          ctx.strokeStyle = st.color === '#1e1b4b' ? '#ffffff' : 'rgba(15, 23, 42, 0.75)';
+          ctx.lineJoin = 'round';
+          ctx.strokeText(st.content, 0, 0);
+
+          ctx.fillStyle = st.color || '#ffffff';
+          ctx.fillText(st.content, 0, 0);
+
+          if (showSelectedBorder) {
+            const metrics = ctx.measureText(st.content);
+            const w = Math.max(120 * baseScaleFactor, metrics.width + 36 * baseScaleFactor);
+            const h = fontSize * 1.38;
+
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.14)';
+            roundRectPath(ctx, -w / 2, -h / 2, w, h, 14 * baseScaleFactor);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ff1e8a';
+            ctx.lineWidth = 5 * baseScaleFactor;
+            ctx.setLineDash([12 * baseScaleFactor, 8 * baseScaleFactor]);
+            roundRectPath(ctx, -w / 2, -h / 2, w, h, 14 * baseScaleFactor);
+            ctx.stroke();
+          }
+        }
+
+        ctx.restore();
       }
 
       async function renderFinalCanvas({ includeSelectionGuide = true, targetWidth = CONFIG.EXPORT_WIDTH, targetHeight = CONFIG.EXPORT_HEIGHT } = {}) {
