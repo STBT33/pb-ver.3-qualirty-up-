@@ -82,59 +82,68 @@
       cursor: pointer;
     }
 
-    /* =========================================================================
-       PRINT STYLES FOR CANON SELPHY CP1300 (4x6" / 100x148mm Postcard)
-       ========================================================================= */
+    /* CP1300 postcard: all preview stages and exported image share 100:148. */
+    .postcard-aspect {
+      aspect-ratio: 100 / 148;
+    }
+
     #print-only-container {
       display: none;
     }
 
     @media print {
       @page {
+        size: 100mm 148mm;
         margin: 0;
-        size: auto;
       }
 
       html, body {
-        background: #ffffff !important;
+        display: block !important;
+        position: static !important;
+        box-sizing: border-box !important;
+        width: 100mm !important;
+        height: 148mm !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
+        border: 0 !important;
         overflow: hidden !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
-      .blob, #app-shell, #toast-container, #modal-backdrop {
+      body > :not(#print-only-container) {
         display: none !important;
       }
 
       #print-only-container {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100mm !important;
+        height: 148mm !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: #ffffff !important;
+        border: 0 !important;
         overflow: hidden !important;
-        page-break-before: avoid !important;
-        page-break-after: avoid !important;
-        break-before: avoid !important;
-        break-after: avoid !important;
-        page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
 
       #print-only-container img {
         display: block !important;
-        width: auto !important;
-        height: auto !important;
-        max-width: 100% !important;
-        max-height: 100% !important;
-        object-fit: contain !important;
+        width: 100mm !important;
+        height: 148mm !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        object-fit: fill !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         transform: none !important;
@@ -274,7 +283,7 @@
               class="frame-type-tab p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-gradient-to-r from-pink-500 to-purple-600 text-white border-pink-500 shadow-md">
               <div>
                 <div class="font-display text-xl">2×2 네컷 프레임</div>
-                <div class="text-xs opacity-90 mt-0.5">4×6 인화지에 2×2 격자 4컷 구성</div>
+                <div class="text-xs opacity-90 mt-0.5">100×148mm 인화지에 2×2 격자 4컷 구성</div>
               </div>
               <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">2×2</span>
             </button>
@@ -535,14 +544,14 @@
               </div>
             </div>
 
-            <!-- Right: Interactive 4-Cut Frame Preview (4x6" ratio) -->
+            <!-- Right: Interactive 4-Cut Frame Preview (100:148 ratio) -->
             <div class="lg:col-span-5 flex flex-col items-center">
               <div class="w-full max-w-[360px] bg-white rounded-3xl p-4 shadow-xl border-2 border-purple-100">
                 <div class="text-center text-xs font-bold text-slate-500 mb-2.5">
-                  캐논 CP1300 (4×6") 프레임 미리보기 · 칸 선택 후 드래그
+                  캐논 CP1300 (100×148mm) 프레임 미리보기 · 칸 선택 후 드래그
                 </div>
 
-                <div id="step3-frame-stage" class="relative w-full aspect-[2/3] bg-slate-100 rounded-2xl overflow-visible select-none shadow-inner">
+                <div id="step3-frame-stage" class="relative w-full postcard-aspect bg-slate-100 rounded-2xl overflow-visible select-none shadow-inner">
                   <div id="step3-slots-layer" class="absolute inset-0"></div>
                   <img id="step3-frame-overlay" alt="선택된 프레임" class="relative z-10 w-full h-full object-fill pointer-events-none" />
                 </div>
@@ -593,7 +602,7 @@
             <!-- Left: Live Decorated Canvas Preview -->
             <div class="lg:col-span-5 flex flex-col items-center">
               <div class="w-full max-w-[380px] bg-white rounded-3xl p-3.5 shadow-xl border-2 border-pink-100">
-                <div class="relative w-full aspect-[2/3] rounded-2xl overflow-hidden bg-slate-100 select-none touch-none" id="decorate-stage">
+                <div class="relative w-full postcard-aspect rounded-2xl overflow-hidden bg-slate-100 select-none touch-none" id="decorate-stage">
                   <canvas id="final-canvas" class="w-full h-full block"></canvas>
                 </div>
                 <div class="mt-3 flex items-center justify-between text-[11px] text-slate-500 px-1">
@@ -692,7 +701,18 @@
 
               <!-- Canon SELPHY CP1300 Helper Note -->
               <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
-                <strong>🖨️ 캐논 SELPHY CP1300 인쇄 팁:</strong> 출력 용지 비율(4×6인치 / 100×148mm 포스트카드 규격)에 맞춘 세로 2:3 고화질 이미지로 생성됩니다. 인쇄 창에서 <strong>Canon SELPHY CP1300</strong>을 선택하고 <strong>여백 없음(Borderless)</strong> 및 <strong>세로 방향</strong>으로 인쇄해 주세요. 4×1 쌍둥이 스트립은 가운데를 자르면 똑같은 스트립 2장이 나옵니다!
+                <strong>🖨️ 캐논 SELPHY CP1300 인쇄 설정:</strong>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <label for="print-safe-mm" class="font-bold">글자 잘림 방지</label>
+                  <select id="print-safe-mm" class="rounded-lg border border-amber-300 bg-white px-2 py-1 text-amber-900">
+                    <option value="0">끄기 (원본 그대로)</option>
+                    <option value="2">2mm 보정</option>
+                    <option value="3" selected>3mm 보정 (권장 시작값)</option>
+                    <option value="4">4mm 보정</option>
+                  </select>
+                </div>
+                <p class="mt-2">보정은 인쇄할 때만 적용됩니다. 사진·글자를 비율 유지한 채 안쪽으로 이동시키고 가장자리 색을 연장하여 흰 여백 없이 채웁니다(3mm 선택 시 좌우 약 3mm, 상하 약 4.4mm). 화면 미리보기와 이미지 저장은 원본 구도를 유지합니다. 무테 인쇄의 실제 잘림에 따라 보정값을 조절하세요.</p>
+                <p class="mt-2">인쇄 창: <strong>Postcard 100×148mm · 세로 · 여백 없음 · 배율 100% · 머리글/바닥글 끄기</strong>. 프린터 속성에서도 <strong>Borderless(무테)</strong>를 선택하세요. 4×1은 가운데를 자르면 두 스트립이 나옵니다.</p>
               </div>
 
             </div>
@@ -733,9 +753,9 @@
         TOTAL_SHOTS: 8,
         SELECT_COUNT: 4,
         SHOT_INTERVAL_SECONDS: 10,
-        // 4x6 inch at 300 DPI (1200x1800, 2:3 aspect ratio) for Canon SELPHY CP1300
+        // Exact CP1300 postcard aspect ratio: 100 x 148 mm, 24 px/mm.
         EXPORT_WIDTH: 2400,
-        EXPORT_HEIGHT: 3600,
+        EXPORT_HEIGHT: 3552,
 
         FRAMES: [
           // --- 2x2 Frames (2 versions: Grid & Diagonal) ---
@@ -1274,7 +1294,7 @@
       function createFallbackFrameDataUrl(frameCfg) {
         const canvas = document.createElement('canvas');
         canvas.width = 800;
-        canvas.height = 1200;
+        canvas.height = 1184;
         const ctx = canvas.getContext('2d');
 
         const theme = frameCfg.fallbackTheme || {
@@ -1448,7 +1468,7 @@
           }`;
 
           const previewBox = document.createElement('div');
-          previewBox.className = 'relative w-full aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-slate-100';
+          previewBox.className = 'relative w-full postcard-aspect rounded-2xl overflow-hidden mb-3 bg-slate-100';
           previewBox.style.backgroundImage =
             'linear-gradient(45deg, #f1f5f9 25%, transparent 25%), linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f1f5f9 75%), linear-gradient(-45deg, transparent 75%, #f1f5f9 75%)';
           previewBox.style.backgroundSize = '16px 16px';
@@ -2543,7 +2563,7 @@
 
         const filterObj = CONFIG.FILTERS.find((f) => f.id === state.selectedFilterId) || CONFIG.FILTERS[0];
 
-        // Full-bleed 2:3 canvas (10cm x 14.8cm / 4x6") without extra white margin
+        // Full-bleed 100:148 postcard canvas, no added white margin.
         const innerX = 0;
         const innerY = 0;
         const innerW = targetWidth;
@@ -2576,12 +2596,12 @@
           }
         }
 
-        // 2. Draw frame overlay on top inside safe zone
+        // 2. Draw frame overlay on top.
         if (frame.imgElement) {
           ctx.drawImage(frame.imgElement, innerX, innerY, innerW, innerH);
         }
 
-        // 3. Draw stickers inside safe zone
+        // 3. Draw stickers.
         const baseScaleFactor = innerW / 1200;
         state.stickers.forEach((st) => {
           const isSelected = includeSelectionGuide && st.id === state.selectedStickerId;
@@ -2697,26 +2717,66 @@
         showToast('선택 테두리가 없는 깔끔한 인화용 이미지를 저장했어요!', 'success');
       });
 
+      // Print-only safety compensation: preserve the entire composition and aspect
+      // ratio, extending edge pixels instead of adding a white border.
+      // Horizontal inset is in mm; the vertical inset is proportional (1.48x).
+      function makeSafePrintCanvas(source, safeMm) {
+        const w = CONFIG.EXPORT_WIDTH;
+        const h = CONFIG.EXPORT_HEIGHT;
+        const padX = Math.round(w * safeMm / 100);
+        const padY = Math.round(h * safeMm / 100);
+        const innerW = w - 2 * padX;
+        const innerH = h - 2 * padY;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const sw = source.naturalWidth || source.width;
+        const sh = source.naturalHeight || source.height;
+
+        // Center the uncut original; the two strip halves remain centered.
+        ctx.drawImage(source, 0, 0, sw, sh, padX, padY, innerW, innerH);
+        if (!padX || !padY) return canvas;
+
+        // Extend the outermost rows/columns and four corners to fill the bleed.
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(source, 0, 0, sw, 1, padX, 0, innerW, padY);
+        ctx.drawImage(source, 0, sh - 1, sw, 1, padX, padY + innerH, innerW, padY);
+        ctx.drawImage(source, 0, 0, 1, sh, 0, padY, padX, innerH);
+        ctx.drawImage(source, sw - 1, 0, 1, sh, padX + innerW, padY, padX, innerH);
+        ctx.drawImage(source, 0, 0, 1, 1, 0, 0, padX, padY);
+        ctx.drawImage(source, sw - 1, 0, 1, 1, padX + innerW, 0, padX, padY);
+        ctx.drawImage(source, 0, sh - 1, 1, 1, 0, padY + innerH, padX, padY);
+        ctx.drawImage(source, sw - 1, sh - 1, 1, 1, padX + innerW, padY + innerH, padX, padY);
+        return canvas;
+      }
+
+      let printInProgress = false;
       dom.printCanonBtn.addEventListener('click', async () => {
-        showToast('캐논 CP1300 인쇄용 이미지를 준비 중이에요...', 'info');
-        const cleanDataUrl = await renderFinalCanvas({ includeSelectionGuide: false });
-        if (!cleanDataUrl) return;
+        if (printInProgress) return;
+        printInProgress = true;
+        dom.printCanonBtn.disabled = true;
+        try {
+          showToast('캐논 CP1300 인쇄용 이미지를 준비 중이에요...', 'info');
+          if (document.fonts) await document.fonts.ready;
+          const safeMm = Number(document.getElementById('print-safe-mm').value);
+          const cleanDataUrl = await renderFinalCanvas({ includeSelectionGuide: false });
+          if (!cleanDataUrl) return;
 
-        const triggerPrintOnce = () => {
-          if (dom.printTargetImg.dataset.printing === '1') return;
-          dom.printTargetImg.dataset.printing = '1';
-          setTimeout(() => {
-            window.print();
-            setTimeout(() => {
-              dom.printTargetImg.dataset.printing = '0';
-            }, 800);
-          }, 220);
-        };
-
-        dom.printTargetImg.onload = triggerPrintOnce;
-        dom.printTargetImg.src = cleanDataUrl;
-        if (dom.printTargetImg.complete) {
-          triggerPrintOnce();
+          dom.printTargetImg.src = cleanDataUrl;
+          await dom.printTargetImg.decode();
+          if ([2, 3, 4].includes(safeMm)) {
+            const safeCanvas = makeSafePrintCanvas(dom.printTargetImg, safeMm);
+            dom.printTargetImg.src = safeCanvas.toDataURL('image/png');
+            await dom.printTargetImg.decode();
+          }
+          window.print();
+        } catch (err) {
+          console.error('CP1300 print preparation failed:', err);
+          showToast('인쇄용 이미지를 준비하지 못했어요. 다시 시도하거나 이미지를 저장해 직접 인쇄해 주세요.', 'error');
+        } finally {
+          printInProgress = false;
+          dom.printCanonBtn.disabled = false;
         }
       });
 
