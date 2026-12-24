@@ -199,7 +199,7 @@
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 font-medium">
-              프레임 고르고 → 8컷 찍고(10초 간격) → 4컷 골라서 꾸민 뒤 바로 출력해요!
+              프레임 고르고 → 8컷 찍고(자동 7초 간격 또는 수동) → 4컷 골라서 꾸민 뒤 바로 출력해요!
             </p>
           </div>
         </div>
@@ -225,7 +225,7 @@
           <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0">2</span>
           <div class="min-w-0">
             <div class="font-bold text-xs sm:text-sm truncate">8컷 연속 촬영</div>
-            <div class="text-[11px] opacity-75 truncate hidden sm:block">컷 간격 10초</div>
+            <div class="text-[11px] opacity-75 truncate hidden sm:block">컷 간격 7초</div>
           </div>
         </button>
 
@@ -264,17 +264,10 @@
                 프레임 유형 탭을 고르고 디자인을 선택해 주세요! 🎨
               </h2>
               <p class="text-sm text-slate-600 mt-1">
-                <strong>2×2 프레임</strong> 또는 <strong>4×1 쌍둥이 스트립 프레임(좌·우 동일 2장 인쇄)</strong> 중 원하는 탭을 눌러 확인하세요. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-pink-600 font-semibold">frames/</code> 폴더에 PNG를 넣거나 아래 버튼으로 직접 추가할 수 있습니다.
+                <strong>2×2 프레임</strong> 또는 <strong>4×1 쌍둥이 스트립 프레임(좌·우 동일 2장 인쇄)</strong> 중 원하는 탭을 눌러 확인하세요. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-pink-600 font-semibold">frames/</code> 폴더에 등록된 프레임 중 원하는 디자인을 선택하세요.
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <label class="cursor-pointer px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center gap-2">
-                <span>📂</span>
-                <span>현재 탭에 프레임 추가</span>
-                <input id="custom-frame-input" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" />
-              </label>
-            </div>
           </div>
 
           <!-- Two Main Frame Category Tabs: 2x2 vs 4x1 (Twin Strip) -->
@@ -306,17 +299,17 @@
       </section>
 
       <!-- =====================================================================
-           STEP 2: 8-CUT BURST CAMERA (총 8컷 촬영 · 컷 간격 10초)
+           STEP 2: 8-CUT BURST CAMERA (총 8컷 촬영 · 컷 간격 7초)
            ===================================================================== -->
       <section id="step-2" class="step-panel hidden animate-pop-in space-y-5">
         <div class="bg-white/85 backdrop-blur-md rounded-3xl shadow-lg border border-white p-4 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700 mb-1">
-                STEP 02 · 8-CUT BURST CAMERA (10s INTERVAL)
+                STEP 02 · 8-CUT BURST CAMERA (7s INTERVAL)
               </span>
               <h2 class="font-display text-2xl sm:text-3xl text-slate-900">
-                총 8컷 연속 촬영! 10초 간격으로 포즈를 바꿔봐요 ✌️
+                총 8컷 촬영! 7초 간격 자동 촬영 또는 한 장씩 직접 촬영해요 ✌️
               </h2>
             </div>
 
@@ -373,7 +366,7 @@
 
                 <!-- Countdown Overlay (Top-Right, no dark backdrop/blur) -->
                 <div id="countdown-overlay" class="hidden absolute top-14 right-3 z-20 flex flex-col items-end gap-1.5 pointer-events-none">
-                  <div id="countdown-number" class="font-display text-5xl sm:text-6xl leading-none px-4 py-2 rounded-2xl bg-slate-950/75 text-pink-300 border-2 border-pink-400/80 shadow-lg">10</div>
+                  <div id="countdown-number" class="font-display text-5xl sm:text-6xl leading-none px-4 py-2 rounded-2xl bg-slate-950/75 text-pink-300 border-2 border-pink-400/80 shadow-lg">7</div>
                   <div id="countdown-subtext" class="px-3 py-1 rounded-full bg-pink-500/90 text-white font-bold text-xs shadow-sm">
                     1번째 컷 준비!
                   </div>
@@ -407,17 +400,20 @@
                   </button>
 
                   <div class="flex items-center gap-1.5 bg-purple-50 px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm">
-                    <span class="text-purple-800 font-extrabold">⏱️ 컷 간격: 10초 고정</span>
+                    <span class="text-purple-800 font-extrabold">⏱️ 자동 촬영: 7초 간격</span>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
                   <button id="retake-all-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition active:scale-95">
                     다시 찍기
                   </button>
                   <button id="start-burst-btn" type="button" class="flex-1 sm:flex-initial px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-display text-base sm:text-lg shadow-lg shadow-pink-500/30 transition active:scale-95 flex items-center justify-center gap-2">
                     <span>🎬</span>
                     <span id="start-burst-label">8컷 연속 촬영 시작!</span>
+                  </button>
+                  <button id="manual-shot-btn" type="button" class="flex-1 sm:flex-initial px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+                    <span>📸</span><span>한 장씩 촬영</span>
                   </button>
                 </div>
               </div>
@@ -438,7 +434,7 @@
               </div>
 
               <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
-                * 각 컷 사이 <strong>10초 카운트다운</strong> 후 총 8장이 촬영됩니다. 8장이 완성되면 4컷 선택 화면으로 이동합니다.
+                * 자동 촬영은 <strong>7초 카운트다운</strong> 후 촬영됩니다. 수동 촬영은 버튼을 누를 때만 한 장씩 찍습니다. 8장이 완성되면 4컷 선택 화면으로 이동합니다.
               </p>
             </div>
           </div>
@@ -745,7 +741,7 @@
         slotCm(0.75, 6.85, 4.05, 5.40, 2),
         slotCm(5.20, 6.85, 4.05, 5.40, 3),
       ];
-      const DIAG_2X2_SLOTS = [
+      const HEART_2X2_SLOTS = [
         slotCm(0.75, 1.20, 4.05, 5.40, 0),
         slotCm(5.20, 2.65, 4.05, 5.40, 1),
         slotCm(0.75, 6.75, 4.05, 5.40, 2),
@@ -766,7 +762,7 @@
       const CONFIG = {
         TOTAL_SHOTS: 8,
         SELECT_COUNT: 4,
-        SHOT_INTERVAL_SECONDS: 10,
+        SHOT_INTERVAL_SECONDS: 7,
         // Exact CP1300 postcard aspect ratio: 100 x 148 mm, 24 px/mm.
         EXPORT_WIDTH: 2400,
         EXPORT_HEIGHT: 3552,
@@ -775,10 +771,10 @@
           // --- 2x2 Frames (2 versions: Grid & Diagonal) ---
           {
             id: 'frame-2x2-grid',
-            name: '크리스마스',
-            badge: '크리스마스',
+            name: '정사각형 바둑판 2×2',
+            badge: '2×2 바둑판',
             category: '2x2',
-            src: 'frames/christmas.png',
+            src: 'frames/2x2_grid.png',
             slots: GRID_2X2_SLOTS.map(slot => ({ ...slot })),
             fallbackTheme: {
               bgStart: '#f8fafc',
@@ -791,9 +787,9 @@
           {
             id: 'frame-2x2-retro',
             name: '레트로',
-            badge: '레트로',
+            badge: '2×2 레트로',
             category: '2x2',
-            src: 'frames/retro.png',
+            src: 'frames/2x2_retro.png',
             slots: GRID_2X2_SLOTS.map(slot => ({ ...slot })),
             fallbackTheme: {
               bgStart: '#f8fafc',
@@ -805,11 +801,11 @@
           },    
           {
             id: 'frame-2x2-heart',
-            name: 'HEART',
-            badge: 'HEART',
+            name: 'heart 2×2',
+            badge: '2×2 대각선',
             category: '2x2',
-            src: 'frames/heart.png',
-            slots: DIAG_2X2_SLOTS.map(slot => ({ ...slot })),
+            src: 'frames/2x2_heart.png',
+            slots: HEART_2X2_SLOTS.map(slot => ({ ...slot })),
             fallbackTheme: {
               bgStart: '#fdf2f8',
               bgEnd: '#ede9fe',
@@ -974,7 +970,7 @@
         frames: [],
         selectedFrameId: null,
 
-        // Step 2: Camera & 8-cut capture (10s interval)
+        // Step 2: Camera & 8-cut capture (7s interval)
         stream: null,
         facingMode: 'user',
         isMirrored: true,
@@ -1018,7 +1014,6 @@
         // Step 1
         frameTypeTabs: document.querySelectorAll('[data-frame-tab]'),
         frameGrid: document.getElementById('frame-grid'),
-        customFrameInput: document.getElementById('custom-frame-input'),
 
         // Step 2
         backToStep1Btn: document.getElementById('back-to-step1-btn'),
@@ -1039,6 +1034,7 @@
         switchCameraBtn: document.getElementById('switch-camera-btn'),
         retakeAllBtn: document.getElementById('retake-all-btn'),
         startBurstBtn: document.getElementById('start-burst-btn'),
+        manualShotBtn: document.getElementById('manual-shot-btn'),
         startBurstLabel: document.getElementById('start-burst-label'),
         captured8Grid: document.getElementById('captured-8-grid'),
         stripProgressLabel: document.getElementById('strip-progress-label'),
@@ -1495,48 +1491,8 @@
         });
       }
 
-      dom.customFrameInput.addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-
-        const targetCategory = state.activeFrameTab;
-        const targetSlots = targetCategory === '4x1' ? TWIN_4X1_SLOTS : GRID_2X2_SLOTS;
-
-        let addedCount = 0;
-        for (const file of files) {
-          try {
-            const dataUrl = await readFileAsDataUrl(file);
-            const img = await loadImageFromSrc(dataUrl);
-            const cleanName = file.name.replace(/\.[^/.]+$/, '');
-            const id = `custom-frame-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-
-            state.frames.unshift({
-              id,
-              name: cleanName || `${targetCategory} 커스텀 프레임`,
-              badge: '직접추가',
-              category: targetCategory,
-              src: dataUrl,
-              imgElement: img,
-              previewDataUrl: dataUrl,
-              slots: targetSlots.map((s) => ({ ...s })),
-              isFallback: false,
-            });
-            state.selectedFrameId = id;
-            addedCount++;
-          } catch {
-            showToast(`"${file.name}" 이미지를 불러오지 못했어요.`, 'error');
-          }
-        }
-
-        e.target.value = '';
-        if (addedCount > 0) {
-          renderFrameGrid();
-          showToast(`${targetCategory === '4x1' ? '4×1 쌍둥이' : '2×2'} 탭에 프레임 ${addedCount}개가 추가되었어요!`, 'success');
-        }
-      });
-
       // -----------------------------------------------------------------------
-      // STEP 2: 8-CUT BURST CAMERA (10s INTERVAL)
+      // STEP 2: 8-CUT BURST CAMERA (7s INTERVAL)
       // -----------------------------------------------------------------------
       async function startCameraStream() {
         stopCameraStream();
@@ -1737,11 +1693,12 @@
         updateTeacherCameraGuide(0);
 
         state.isCapturingBurst = true;
+        updateManualShotButton();
         dom.startBurstLabel.textContent = '촬영 중지 (취소)';
-        dom.cameraStatusBadge.textContent = 'SHOOTING 8 CUTS (10s)';
+        dom.cameraStatusBadge.textContent = 'SHOOTING 8 CUTS (7s)';
         dom.cameraStatusBadge.className = 'px-3 py-1.5 rounded-full bg-rose-600 text-white font-bold text-xs animate-pulse';
 
-        const secondsPerShot = CONFIG.SHOT_INTERVAL_SECONDS; // 10 seconds
+        const secondsPerShot = CONFIG.SHOT_INTERVAL_SECONDS; // 7 seconds
         let currentShotIndex = 0;
 
         const runSingleCountdown = () => {
@@ -1758,7 +1715,7 @@
           dom.countdownNumber.textContent = String(remaining);
           dom.countdownSubtext.textContent = isTeacherFrame(frameObj)
             ? `${currentShotIndex + 1}번째 컷 · 선생님 ${groupNum}번 포즈!`
-            : `${currentShotIndex + 1}번째 컷 준비 (10초 간격)!`;
+            : `${currentShotIndex + 1}번째 컷 준비 (7초 간격)!`;
 
           dom.burstIntervalId = setInterval(() => {
             if (!state.isCapturingBurst) {
@@ -1780,7 +1737,7 @@
               renderCaptured8Grid();
 
               if (currentShotIndex < CONFIG.TOTAL_SHOTS) {
-                dom.burstTimerId = setTimeout(runSingleCountdown, 400);
+                runSingleCountdown();
               } else {
                 finishBurstCapture();
               }
@@ -1795,6 +1752,9 @@
         state.isCapturingBurst = false;
         if (dom.burstTimerId) clearTimeout(dom.burstTimerId);
         if (dom.burstIntervalId) clearInterval(dom.burstIntervalId);
+        dom.burstTimerId = null;
+        dom.burstIntervalId = null;
+        updateManualShotButton();
         dom.countdownOverlay.classList.add('hidden');
         updateTeacherCameraGuide(state.capturedPhotos.length);
         dom.startBurstLabel.textContent = '8컷 연속 촬영 시작!';
@@ -1810,8 +1770,9 @@
       function finishBurstCapture() {
         stopBurstCapture(false);
         showToast('8컷 촬영 완료! 이제 마음에 드는 4장을 골라보세요 🎉', 'success');
-        setTimeout(() => {
-          if (state.currentStep === 2 && state.capturedPhotos.length >= 4) {
+        dom.burstTimerId = setTimeout(() => {
+          dom.burstTimerId = null;
+          if (state.currentStep === 2 && state.capturedPhotos.length === CONFIG.TOTAL_SHOTS) {
             autoFillFirstFourSlots();
             goToStep(3);
           }
@@ -1819,6 +1780,32 @@
       }
 
       dom.startBurstBtn.addEventListener('click', () => startBurstCapture());
+
+      function updateManualShotButton() {
+        dom.manualShotBtn.disabled = state.isCapturingBurst ||
+          state.capturedPhotos.length >= CONFIG.TOTAL_SHOTS;
+      }
+
+      dom.manualShotBtn.addEventListener('click', () => {
+        if (state.currentStep !== 2 || state.isCapturingBurst ||
+            state.capturedPhotos.length >= CONFIG.TOTAL_SHOTS) return;
+        if (!state.stream || dom.video.readyState < 2) {
+          showToast('카메라가 준비되면 다시 눌러 주세요.', 'warn');
+          return;
+        }
+        if (state.capturedPhotos.length === 0) {
+          photoImageCache.clear();
+          resetSlotAssignments();
+        }
+        playShutterSound();
+        triggerFlashEffect();
+        state.capturedPhotos.push(snapVideoFrame());
+        renderCaptured8Grid();
+        updateTeacherCameraGuide(state.capturedPhotos.length);
+        if (state.capturedPhotos.length === CONFIG.TOTAL_SHOTS) {
+          finishBurstCapture();
+        }
+      });
 
       dom.retakeAllBtn.addEventListener('click', () => {
         stopBurstCapture(false);
@@ -1834,6 +1821,7 @@
         dom.capturedCountText.textContent = String(count);
         dom.stripProgressLabel.textContent = `${count}/${CONFIG.TOTAL_SHOTS}`;
         dom.goStep3Btn.disabled = count === 0;
+        updateManualShotButton();
 
         const topStrip = document.getElementById('camera-top-strip');
         const topStripCount = document.getElementById('top-strip-count');
@@ -2525,7 +2513,9 @@
         ctx.restore();
       }
 
+      let previewRenderVersion = 0;
       async function renderFinalCanvas({ includeSelectionGuide = true, targetWidth = CONFIG.EXPORT_WIDTH, targetHeight = CONFIG.EXPORT_HEIGHT } = {}) {
+        const renderVersion = includeSelectionGuide ? ++previewRenderVersion : null;
         const frame = getSelectedFrame();
         if (!frame) return '';
 
@@ -2599,17 +2589,17 @@
               roundRectPath(ctx, -box, -box, box * 2, box * 2, 18 * baseScaleFactor);
               ctx.fill();
               ctx.strokeStyle = '#ffffff';
-              ctx.lineWidth = 11 * baseScaleFactor;
+              ctx.lineWidth = 15 * baseScaleFactor;
               roundRectPath(ctx, -box, -box, box * 2, box * 2, 18 * baseScaleFactor);
               ctx.stroke();
               ctx.strokeStyle = '#ff1e8a';
-              ctx.lineWidth = 6 * baseScaleFactor;
-              ctx.setLineDash([16 * baseScaleFactor, 10 * baseScaleFactor]);
+              ctx.lineWidth = 8 * baseScaleFactor;
+              ctx.setLineDash([]);
               roundRectPath(ctx, -box, -box, box * 2, box * 2, 18 * baseScaleFactor);
               ctx.stroke();
               ctx.setLineDash([]);
               ctx.fillStyle = '#ff1e8a';
-              const r = 10 * baseScaleFactor;
+              const r = 12 * baseScaleFactor;
               [[-box, -box], [box, -box], [-box, box], [box, box]].forEach(([hx, hy]) => {
                 ctx.beginPath();
                 ctx.arc(hx, hy, r, 0, Math.PI * 2);
@@ -2636,17 +2626,17 @@
               roundRectPath(ctx, -w / 2, -h / 2, w, h, 18 * baseScaleFactor);
               ctx.fill();
               ctx.strokeStyle = '#ffffff';
-              ctx.lineWidth = 11 * baseScaleFactor;
+              ctx.lineWidth = 15 * baseScaleFactor;
               roundRectPath(ctx, -w / 2, -h / 2, w, h, 18 * baseScaleFactor);
               ctx.stroke();
               ctx.strokeStyle = '#ff1e8a';
-              ctx.lineWidth = 6 * baseScaleFactor;
-              ctx.setLineDash([16 * baseScaleFactor, 10 * baseScaleFactor]);
+              ctx.lineWidth = 8 * baseScaleFactor;
+              ctx.setLineDash([]);
               roundRectPath(ctx, -w / 2, -h / 2, w, h, 18 * baseScaleFactor);
               ctx.stroke();
               ctx.setLineDash([]);
               ctx.fillStyle = '#ff1e8a';
-              const r = 10 * baseScaleFactor;
+              const r = 12 * baseScaleFactor;
               [[-w / 2, -h / 2], [w / 2, -h / 2], [-w / 2, h / 2], [w / 2, h / 2]].forEach(([hx, hy]) => {
                 ctx.beginPath();
                 ctx.arc(hx, hy, r, 0, Math.PI * 2);
@@ -2658,12 +2648,15 @@
           ctx.restore();
         });
 
-        // Mirror into visible preview canvas
-        const previewCtx = dom.finalCanvas.getContext('2d');
-        dom.finalCanvas.width = targetWidth;
-        dom.finalCanvas.height = targetHeight;
-        previewCtx.clearRect(0, 0, targetWidth, targetHeight);
-        previewCtx.drawImage(canvas, 0, 0);
+        // Only the editing render may paint the preview. Clean print/download
+        // renders must never erase the currently selected sticker's outline.
+        if (includeSelectionGuide && renderVersion === previewRenderVersion) {
+          dom.finalCanvas.width = targetWidth;
+          dom.finalCanvas.height = targetHeight;
+          const previewCtx = dom.finalCanvas.getContext('2d');
+          previewCtx.clearRect(0, 0, targetWidth, targetHeight);
+          previewCtx.drawImage(canvas, 0, 0);
+        }
 
         // For export/print, render once without selection guide if requested
         if (includeSelectionGuide) {
@@ -2767,6 +2760,17 @@
       dom.printCanonBtn.addEventListener('click', () => withPrintImage(async (dataUrl) => {
         dom.printTargetImg.src = dataUrl;
         await dom.printTargetImg.decode();
+        // Download to the browser's configured folder (e.g. Desktop/yeilphoto).
+        // HTML cannot choose an arbitrary Windows filesystem path itself.
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `yeilphoto_${Date.now()}.png`;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+        }
         window.print();
       }));
 
